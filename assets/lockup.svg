@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 290" role="img" aria-label="CopperPine Collective">
+<g transform="translate(0 10)" font-family="'Space Grotesk', system-ui, sans-serif">
+<path d="M86 222 V180 H30 L70 140 H45 L80 105 H60 L100 65 L140 105 H120 L155 140 H130 L170 180 H114 V214 L126 226 H776" fill="none" stroke="#D08A4A" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="86" cy="226" r="10" fill="#D08A4A"/><circle cx="86" cy="226" r="4" fill="#05491A"/>
+<circle cx="788" cy="226" r="11" fill="#D08A4A"/><circle cx="788" cy="226" r="4.5" fill="#05491A"/>
+<text x="200" y="204" font-size="92" font-weight="700" fill="#D08A4A" textLength="560" lengthAdjust="spacingAndGlyphs">CopperPine</text>
+<text x="202" y="264" font-size="24" font-weight="500" fill="#F3EDE2" textLength="556" lengthAdjust="spacing">COLLECTIVE</text>
+</g>
+</svg>

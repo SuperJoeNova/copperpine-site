@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CopperPine Collective</title>
+<meta name="description" content="CopperPine Collective is a New York co-op that builds productivity hardware and software for people who work in STEM.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="CopperPine Collective">
+<meta property="og:description" content="Productivity hardware and software for people who work in STEM. Built in upstate New York.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap">
+<style>
+:root{
+  --copper:#D08A4A;--copper-dk:#C27A3E;--copper-lt:#E3A46A;
+  --pine:#05491A;--pine-deep:#033512;--cream:#F3EDE2;
+  --bg:#F6F1E7;--card:#FFFDF8;--text:#1F2A22;--muted:#56605A;--line:#E2D8C6;--chip:#EFE5D4;
+}
+@media (prefers-color-scheme: dark){
+  :root{--bg:#0E1A12;--card:#15251A;--text:#F3EDE2;--muted:#B9B2A5;--line:#2A3D2F;--chip:#1E3324}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+a{color:var(--copper-dk)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{background:var(--pine);position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(208,138,74,.35)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--copper);font-weight:700;font-size:19px}
+.brand img{width:32px;height:32px}
+nav ul{display:flex;gap:20px;list-style:none;margin:0;padding:0}
+nav ul a{color:var(--cream);text-decoration:none;font-size:15px;opacity:.9}
+nav ul a:hover{color:var(--copper-lt)}
+@media (max-width:620px){nav ul{gap:14px}nav ul li.hide-sm{display:none}}
+
+/* hero */
+.hero{background:radial-gradient(ellipse at 80% 0%,#0b6326 0%,var(--pine) 55%,var(--pine-deep) 100%);color:var(--cream);padding:56px 0 64px;overflow:hidden}
+.hero svg.lockup{width:100%;max-width:560px;height:auto;display:block}
+.hero p.tag{font-size:clamp(18px,2.6vw,22px);max-width:620px;margin:22px 0 28px;color:var(--cream)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-block;padding:12px 20px;border-radius:10px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.primary{background:var(--copper);color:#1b1208}
+.btn.primary:hover{background:var(--copper-lt)}
+.btn.ghost{border:1.5px solid var(--copper);color:var(--copper-lt)}
+.btn.ghost:hover{background:rgba(208,138,74,.12)}
+
+/* trace divider */
+.trace{display:block;width:100%;height:28px}
+
+section{padding:56px 0}
+h2{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:0 0 8px}
+h2 small{display:block;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--copper-dk);font-weight:500;margin-bottom:6px}
+.lead{color:var(--muted);max-width:640px;margin:0 0 28px;font-size:17px}
+
+/* flagship */
+.flag{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px}
+@media (max-width:760px){.flag{grid-template-columns:1fr}}
+.flag .art{background:var(--pine);border-radius:14px;aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.flag .art svg{width:88%;height:auto}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:99px;background:var(--chip);color:var(--copper-dk);margin-bottom:10px}
+.flag h3{font-size:24px;margin:0 0 8px}
+.flag p{margin:0 0 14px}
+
+/* cards */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column}
+.card .ico{width:44px;height:44px;border-radius:12px;background:var(--pine);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+.card .ico svg{width:26px;height:26px}
+.card h3{margin:0 0 6px;font-size:19px}
+.card p{margin:0 0 12px;color:var(--muted);font-size:15.5px;flex:1}
+.card .meta{font-size:13px;color:var(--copper-dk);font-weight:600}
+
+/* workshop */
+.shop{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.shop span{background:var(--chip);border-radius:99px;padding:8px 14px;font-size:15px}
+.shop span b{color:var(--copper-dk);font-weight:600}
+
+/* about */
+.about{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+@media (max-width:760px){.about{grid-template-columns:1fr}}
+.about .card p{color:var(--text)}
+
+/* contact */
+.contact{background:var(--pine);color:var(--cream);border-radius:20px;padding:36px 28px;text-align:center}
+.contact h2{color:var(--cream)}
+.contact p{max-width:560px;margin:0 auto 22px;color:var(--cream);opacity:.9}
+
+footer{padding:32px 0 44px;color:var(--muted);font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top"><img src="assets/pine.svg" alt="">CopperPine</a>
+    <ul>
+      <li><a href="#projects">Projects</a></li>
+      <li class="hide-sm"><a href="#workshop">Workshop</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <svg class="lockup" viewBox="0 0 820 290" role="img" aria-label="CopperPine Collective">
+      <g transform="translate(0 10)" style="font-family:'Space Grotesk',system-ui,sans-serif">
+        <path d="M86 222 V180 H30 L70 140 H45 L80 105 H60 L100 65 L140 105 H120 L155 140 H130 L170 180 H114 V214 L126 226 H776" fill="none" stroke="#D08A4A" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="86" cy="226" r="10" fill="#D08A4A"/><circle cx="86" cy="226" r="4" fill="#05491A"/>
+        <circle cx="788" cy="226" r="11" fill="#D08A4A"/><circle cx="788" cy="226" r="4.5" fill="#05491A"/>
+        <text x="200" y="204" font-size="92" font-weight="700" fill="#D08A4A" textLength="560" lengthAdjust="spacingAndGlyphs">CopperPine</text>
+        <text x="202" y="264" font-size="24" font-weight="500" fill="#F3EDE2" textLength="556" lengthAdjust="spacing">COLLECTIVE</text>
+      </g>
+    </svg>
+    <p class="tag">Productivity hardware and software for people who work in STEM. Designed, soldered and coded in upstate New York.</p>
+    <div class="btns">
+      <a class="btn primary" href="#projects">See the projects</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+</header>
+
+<svg class="trace" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true">
+  <path d="M0 14 H520 L534 4 H666 L680 14 H1200" fill="none" stroke="#D08A4A" stroke-width="3"/>
+  <circle cx="600" cy="4" r="4" fill="#D08A4A"/>
+</svg>
+
+<section id="projects">
+  <div class="wrap">
+    <h2><small>What we build</small>Projects</h2>
+    <p class="lead">Every build starts on the bench as something we needed ourselves. Here's what's on it right now.</p>
+
+    <div class="flag">
+      <div class="art" aria-hidden="true">
+        <!-- simple board illustration: AV switcher -->
+        <svg viewBox="0 0 320 240">
+          <rect x="20" y="30" width="280" height="180" rx="14" fill="#0b5a22" stroke="#D08A4A" stroke-width="3"/>
+          <g fill="#D08A4A">
+            <rect x="34" y="62" width="26" height="20" rx="3"/><rect x="34" y="98" width="26" height="20" rx="3"/>
+            <rect x="34" y="134" width="26" height="20" rx="3"/><rect x="34" y="170" width="26" height="20" rx="3"/>
+            <rect x="262" y="112" width="26" height="20" rx="3"/>
+          </g>
+          <rect x="128" y="92" width="64" height="56" rx="6" fill="#06331a" stroke="#E3A46A" stroke-width="2"/>
+          <g fill="none" stroke="#E3A46A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M60 72 H100 L120 100 H128"/><path d="M60 108 H110 L118 112 H128"/>
+            <path d="M60 144 H110 L118 128 H128"/><path d="M60 180 H100 L120 140 H128"/>
+            <path d="M192 120 H262"/>
+          </g>
+          <g fill="#F3EDE2"><circle cx="226" cy="60" r="5"/><circle cx="244" cy="60" r="5" opacity=".5"/><circle cx="262" cy="60" r="5" opacity=".5"/></g>
+        </svg>
+      </div>
+      <div>
+        <span class="badge">Flagship · in development</span>
+        <h3>Modular AV passthrough switcher</h3>
+        <p>A modular board that takes several audio and video inputs and switches them through to your outputs, so your bench, desk or stream setup isn't a tangle of cables you swap by hand.</p>
+        <p style="color:var(--muted);font-size:15px">An interactive demo is coming to this page. Want to hear when it's ready? <a href="#contact">Get in touch</a>.</p>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#D08A4A" stroke-width="2" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></div>
+        <h3>CopperPine Studio</h3>
+        <p>A 3D viewer and build assembler for KiCad boards. Open a project, spin the board, check parts before you order.</p>
+        <span class="meta">Android · Windows · Linux</span>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#D08A4A" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="6"/><rect x="8" y="6" width="8" height="6" rx="1.5"/><circle cx="9" cy="16" r="1"/><circle cx="12" cy="17.5" r="1"/><circle cx="15" cy="16" r="1"/></svg></div>
+        <h3>TUMTUM</h3>
+        <p>A homemade virtual-pet handheld, first built for our own kids. Three buttons, one small friend to look after.</p>
+        <span class="meta">Hardware prototype</span>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#D08A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M16 15l2 2 4-4"/></svg></div>
+        <h3>BOM Order Optimizer</h3>
+        <p>Drop in a board's parts list and find the cheapest way to order everything across distributors.</p>
+        <span class="meta">In-house tool</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="workshop" style="padding-top:8px">
+  <div class="wrap">
+    <h2><small>On the bench</small>In the workshop</h2>
+    <p class="lead">Longer-term builds we're chipping away at.</p>
+    <div class="shop">
+      <span><b>Dock Studio</b> · control app for stream docks and macro keyboards</span>
+      <span><b>MIDI Wizard</b> · open-source MIDI workstation</span>
+      <span><b>Homebrew console</b> · an Atari-style game system</span>
+      <span><b>CopperPine Linux</b> · an image-based OS built from scratch</span>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap">
+    <h2><small>Who we are</small>About the collective</h2>
+    <div class="about">
+      <div>
+        <p class="lead" style="margin-bottom:14px">CopperPine Collective is a cooperative based in New York State. We make tools for engineers, makers and anyone who works in science and tech.</p>
+        <p style="margin:0">The name says what we're about: copper for the traces on every board, pine for the resin in solder flux, and the pine forests of upstate New York where it all gets built. We like things analog, simple and solid, but still easy to shape into what you need.</p>
+      </div>
+      <div class="card">
+        <h3 style="margin-top:0">Why a co-op?</h3>
+        <p>A cooperative is owned by the people who do the work. CopperPine is small for now, but it's set up so the people who help build it can share in it too.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="padding-top:8px">
+  <div class="wrap">
+    <div class="contact">
+      <h2>Say hello</h2>
+      <p>Questions about a project, ideas, or want to hear when something launches? We'd love to hear from you.</p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn primary" href="https://github.com/SuperJoeNova">Follow on GitHub</a>
+        <!-- TODO: add contact email once the CopperPine address is set up -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 CopperPine Collective · New York</span>
+    <span>Made by hand, with copper and pine.</span>
+  </div>
+</footer>
+
+</body>
+</html>
