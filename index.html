@@ -100,6 +100,18 @@ h2 small b{color:var(--copper-lt);font-weight:500;margin-right:8px}
 
 footer{padding:32px 0 44px;color:var(--muted);font-family:var(--mono);font-size:12.5px;letter-spacing:.03em}
 footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;border-top:1px solid var(--line);padding-top:20px}
+
+/* CopperPine OS */
+#os{scroll-margin-top:60px}
+.os-shots{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 26px}
+.os-shots figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.os-shots figure.wide{grid-column:1 / -1}
+.os-shots img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.os-shots figcaption{font-size:14px;color:var(--muted);padding:10px 14px}
+@media (max-width:620px){.os-shots{grid-template-columns:1fr}}
+.feat{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.feat .card h3{font-size:17px}
+.feat code{font-family:var(--mono);font-size:.92em;color:var(--copper-lt)}
 </style>
 </head>
 <body>
@@ -109,6 +121,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     <a class="brand" href="#top"><img src="assets/pine.svg" alt="">CopperPine</a>
     <ul>
       <li><a href="#projects">Projects</a></li>
+      <li><a href="#os">OS</a></li>
       <li class="hide-sm"><a href="#workshop">Workshop</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -195,21 +208,43 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   </div>
 </section>
 
+<section id="os" style="padding-top:8px">
+  <div class="wrap">
+    <h2><small><b>J2</b>The operating system</small>CopperPine OS</h2>
+    <span class="badge">Almost at 1.0 · final testing</span>
+    <p class="lead">A Linux system that CopperPine built from scratch, one piece at a time, for gaming, streaming and making things. It wears a 90s mech-cockpit look, with copper frames, live gauges and a glowing copper grid on the horizon.</p>
+
+    <div class="os-shots">
+      <figure class="wide"><img src="assets/os/desktop-start.jpg" alt="CopperPine OS desktop with the START menu open next to a projects folder" loading="lazy" width="1600" height="900"><figcaption>The START menu and the top bar, with SYSTEM, NETWORK, NOTICES and PROJECT tabs.</figcaption></figure>
+      <figure><img src="assets/os/welcome.jpg" alt="Welcome window offering one-click installs of Steam, OBS Studio and other apps" loading="lazy" width="1600" height="900"><figcaption>Welcome: the usual apps in one click, straight from Flathub.</figcaption></figure>
+      <figure><img src="assets/os/system-tab.jpg" alt="SYSTEM tab with gauges for CPU, memory, GPU and temperature" loading="lazy" width="1600" height="900"><figcaption>SYSTEM: live gauges for CPU, memory, GPU and temperature.</figcaption></figure>
+    </div>
+
+    <div class="feat">
+      <div class="card"><h3>Built from the ground up</h3><p>Every part is compiled from source, following Linux From Scratch. Scripts turn each step into a recipe, so the whole system rebuilds with one command.</p></div>
+      <div class="card"><h3>Updates you can undo</h3><p>The system updates as one sealed image and keeps the last version in a second slot. If a new version fails to start three times, it rolls back on its own.</p></div>
+      <div class="card"><h3>Ready for games</h3><p>KDE Plasma on Wayland with the NVIDIA driver built in. Steam runs Windows games through Proton.</p></div>
+      <div class="card"><h3>Ready to stream</h3><p>OBS records and streams with the graphics card's own encoder, and PipeWire handles audio and screen capture.</p></div>
+      <div class="card"><h3>Ready for projects</h3><p>Apps like KiCad and Arduino IDE come from Flathub. There's also a built-in Arch box with the AUR, Podman containers, and a USB check that says what you just plugged in.</p></div>
+      <div class="card"><h3>One command, <code>pine</code></h3><p>Install apps, update everything, check the hardware, read errors in plain words or roll back to the last version, all from one command.</p></div>
+    </div>
+  </div>
+</section>
+
 <section id="workshop" style="padding-top:8px">
   <div class="wrap">
-    <h2><small><b>J2</b>On the bench</small>In the workshop</h2>
+    <h2><small><b>J3</b>On the bench</small>In the workshop</h2>
     <p class="lead">Longer-term builds we're chipping away at.</p>
     <div class="shop">
       <span><b>CopperPine Hub</b> · one app for stream docks and keyboards: buttons, lights, screens, macros</span>
       <span><b>Homebrew console</b> · an original Atari-style system, real 65C02 chip, racing the beam</span>
-      <span><b>CopperPine OS</b> · a Linux built from scratch for gaming, streaming and projects, with a 90s mech-cockpit look</span>
     </div>
   </div>
 </section>
 
 <section id="about">
   <div class="wrap">
-    <h2><small><b>J3</b>Who's behind it</small>About the collective</h2>
+    <h2><small><b>J4</b>Who's behind it</small>About the collective</h2>
     <div class="about">
       <div>
         <p class="lead" style="margin-bottom:14px">CopperPine Collective is a small hardware and software studio in upstate New York. It designs the boards, solders them up and builds the apps that go with them, all under one roof.</p>
