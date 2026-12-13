@@ -188,6 +188,20 @@ h2 small::after{content:"";display:block;width:56px;height:2px;margin-top:10px;b
 .js .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
 .js .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.card:hover,.btn:hover,.os-main:hover{transform:none}html{scroll-behavior:auto}}
+
+/* big hero logo */
+.hero{min-height:min(86vh,760px);display:flex;align-items:center;text-align:center;padding:64px 0 90px}
+.hero .wrap{width:100%}
+.hero svg.lockup{max-width:980px;width:100%;margin:0 auto;
+  filter:drop-shadow(0 10px 26px rgba(0,0,0,.55)) drop-shadow(0 0 36px rgba(208,138,74,.38))}
+.hero::before{content:"";position:absolute;left:50%;top:44%;width:min(1100px,120vw);height:520px;transform:translate(-50%,-50%);
+  background:radial-gradient(ellipse at center,rgba(208,138,74,.26),rgba(208,138,74,.08) 45%,transparent 70%);pointer-events:none}
+.hero p.tag{margin:28px auto 30px;font-size:clamp(19px,2.8vw,24px)}
+.hero .btns{justify-content:center}
+.lk-trace{stroke-dasharray:1;stroke-dashoffset:1;animation:lkdraw 1.8s .2s ease-out forwards}
+@keyframes lkdraw{to{stroke-dashoffset:0}}
+.brand img{width:38px;height:38px;filter:drop-shadow(0 0 6px rgba(208,138,74,.45))}
+@media (prefers-reduced-motion:reduce){.lk-trace{animation:none;stroke-dashoffset:0}}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -219,7 +233,7 @@ addEventListener('DOMContentLoaded',()=>{
   <div class="wrap">
     <svg class="lockup" viewBox="0 0 820 290" role="img" aria-label="CopperPine Collective">
       <g transform="translate(0 10)" style="font-family:'Space Grotesk',system-ui,sans-serif">
-        <path d="M86 222 V180 H30 L70 140 H45 L80 105 H60 L100 65 L140 105 H120 L155 140 H130 L170 180 H114 V214 L126 226 H776" fill="none" stroke="#D08A4A" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+        <path class="lk-trace" pathLength="1" d="M86 222 V180 H30 L70 140 H45 L80 105 H60 L100 65 L140 105 H120 L155 140 H130 L170 180 H114 V214 L126 226 H776" fill="none" stroke="#D08A4A" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
         <circle cx="86" cy="226" r="10" fill="#D08A4A"/><circle cx="86" cy="226" r="4" fill="#05491A"/>
         <circle cx="788" cy="226" r="11" fill="#D08A4A"/><circle cx="788" cy="226" r="4.5" fill="#05491A"/>
         <text x="200" y="204" font-size="92" font-weight="700" fill="#D08A4A" textLength="560" lengthAdjust="spacingAndGlyphs">CopperPine</text>
