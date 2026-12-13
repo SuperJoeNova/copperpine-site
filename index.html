@@ -79,6 +79,17 @@ h2 small b{color:var(--copper-lt);font-weight:500;margin-right:8px}
 .card:hover{background:var(--card-hi);border-color:var(--copper)}
 .card .ico{width:44px;height:44px;border-radius:8px;background:var(--pine-deep);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
 .card .ico svg{width:26px;height:26px}
+.card .ico.logo{background:none;border:0;padding:0}
+.card .ico.logo img{width:44px;height:44px;border-radius:10px;display:block}
+/* Screenshot slideshow: hidden until the card is hovered or focused; add <div class="shots"><img>…</div> inside a card */
+.card{position:relative}
+.card .shots{position:absolute;inset:0;border-radius:inherit;overflow:hidden;opacity:0;transition:opacity .3s;pointer-events:none;background:var(--card)}
+.card:hover .shots,.card:focus-within .shots{opacity:1}
+.card .shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:shot 9s infinite}
+.card .shots img:nth-child(2){animation-delay:3s}.card .shots img:nth-child(3){animation-delay:6s}
+@keyframes shot{0%,30%{opacity:1}36%,100%{opacity:0}}
+@media (hover:none){.card .shots{display:none}}
+
 .card h3{margin:0 0 6px;font-size:19px}
 .card p{margin:0 0 12px;color:var(--muted);font-size:15.5px;flex:1}
 .card .meta{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--copper-lt)}
@@ -160,7 +171,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 
     <div class="grid">
       <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#D08A4A" stroke-width="2" stroke-linejoin="round"><path d="M12 2 21 7v10l-9 5-9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg></div>
+        <div class="ico logo"><img src="assets/studio-logo.png" alt="CopperPine Studio logo" width="44" height="44"></div>
         <h3>CopperPine Studio</h3>
         <p>Drop in your KiCad boards and 3D-printed parts and put the whole build together before you order a thing. Spin it around, check the fit, catch the "wait, that won't fit" moments early.</p>
         <span class="meta">Android · Windows · Linux</span>
@@ -172,7 +183,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         <span class="meta">Custom board · game in progress</span>
       </div>
       <div class="card">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#D08A4A" stroke-width="2" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M7 5v9M12 5v9M17 5v9" /><path d="M5 14h4M10 14h4M15 14h4" stroke-width="3"/></svg></div>
+        <div class="ico logo"><img src="assets/midi-mage-logo.png" alt="MIDI Mage logo" width="44" height="44"></div>
         <h3>MIDI Mage</h3>
         <p>Plug in a MIDI keyboard and build your own synths from scratch, then record full songs on 8 tracks with drums, a mixer and effects. Free and open source.</p>
         <span class="meta">Linux · Windows · open source</span>
