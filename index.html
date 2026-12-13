@@ -83,11 +83,14 @@ h2 small b{color:var(--copper-lt);font-weight:500;margin-right:8px}
 .card .ico.logo img{width:44px;height:44px;border-radius:10px;display:block}
 /* Screenshot slideshow: hidden until the card is hovered or focused; add <div class="shots"><img>…</div> inside a card */
 .card{position:relative}
-.card .shots{position:absolute;inset:0;border-radius:inherit;overflow:hidden;opacity:0;transition:opacity .3s;pointer-events:none;background:var(--card)}
-.card:hover .shots,.card:focus-within .shots{opacity:1}
-.card .shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:shot 9s infinite}
+.card .shots{position:absolute;inset:0;border-radius:inherit;overflow:hidden;opacity:0;transition:opacity .35s;pointer-events:none;background:#04260F}
+.card:hover .shots,.card:focus-within .shots,.card:focus .shots{opacity:1}
+.card .shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;animation:shot3 9s infinite}
+.card .shots.pixel img{image-rendering:pixelated;padding:18px;box-sizing:border-box}
 .card .shots img:nth-child(2){animation-delay:3s}.card .shots img:nth-child(3){animation-delay:6s}
-@keyframes shot{0%,30%{opacity:1}36%,100%{opacity:0}}
+.card .shots.two img{animation-name:shot2;animation-duration:7s}.card .shots.two img:nth-child(2){animation-delay:3.5s}
+@keyframes shot3{0%,31%{opacity:1}35%,100%{opacity:0}}
+@keyframes shot2{0%,47%{opacity:1}52%,100%{opacity:0}}
 @media (hover:none){.card .shots{display:none}}
 
 .card h3{margin:0 0 6px;font-size:19px}
@@ -170,23 +173,26 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     <p class="lead">Every CopperPine project starts with a tool that should exist and doesn't. Here's what's on the bench right now.</p>
 
     <div class="grid">
-      <div class="card">
+      <div class="card" tabindex="0">
         <div class="ico logo"><img src="assets/studio-logo.png" alt="CopperPine Studio logo" width="44" height="44"></div>
         <h3>CopperPine Studio</h3>
         <p>Drop in your KiCad boards and 3D-printed parts and put the whole build together before you order a thing. Spin it around, check the fit, catch the "wait, that won't fit" moments early.</p>
         <span class="meta">Android · Windows · Linux</span>
+        <div class="shots two" aria-hidden="true"><img src="assets/shots/studio-1.jpg" alt="" loading="lazy"><img src="assets/shots/studio-2.jpg" alt="" loading="lazy"></div>
       </div>
-      <div class="card">
+      <div class="card" tabindex="0">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#D08A4A" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="6"/><rect x="8" y="6" width="8" height="6" rx="1.5"/><circle cx="9" cy="16" r="1"/><circle cx="12" cy="17.5" r="1"/><circle cx="15" cy="16" r="1"/></svg></div>
         <h3>TUMTUM</h3>
         <p>A pocket-size virtual pet for kids. You don't pick your creature: you care for an egg, and how you treat it decides what hatches. Then it grows up, builds its own little world and heads out on adventures.</p>
         <span class="meta">Custom board · game in progress</span>
+        <div class="shots pixel" aria-hidden="true"><img src="assets/shots/tumtum-1.png" alt="" loading="lazy"><img src="assets/shots/tumtum-2.png" alt="" loading="lazy"><img src="assets/shots/tumtum-3.png" alt="" loading="lazy"></div>
       </div>
-      <div class="card">
+      <div class="card" tabindex="0">
         <div class="ico logo"><img src="assets/midi-mage-logo.png" alt="MIDI Mage logo" width="44" height="44"></div>
         <h3>MIDI Mage</h3>
         <p>Plug in a MIDI keyboard and build your own synths from scratch, then record full songs on 8 tracks with drums, a mixer and effects. Free and open source.</p>
         <span class="meta">Linux · Windows · open source</span>
+        <div class="shots two" aria-hidden="true"><img src="assets/shots/midi-mage-1.jpg" alt="" loading="lazy"><img src="assets/shots/midi-mage-2.jpg" alt="" loading="lazy"></div>
       </div>
     </div>
   </div>
@@ -264,7 +270,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         <p class="lead" style="margin-bottom:14px">CopperPine Collective is a small hardware and software studio in upstate New York. It designs the boards, solders them up and builds the apps that go with them, all under one roof.</p>
         <p style="margin:0">The name packs in the whole craft: copper for the traces on every board, pine for the resin in solder, and the pine woods of upstate New York. CopperPine builds things that feel solid and simple but are easy to bend into whatever you need, kind of like copper.</p>
       </div>
-      <div class="card">
+      <div class="card" tabindex="0">
         <h3 style="margin-top:0">Why a co-op?</h3>
         <p>CopperPine is a cooperative, so the people who build it own it. It's small for now, and anyone who joins and helps make things gets a real share, not just a thank-you.</p>
       </div>
