@@ -144,7 +144,61 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 .feat{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .feat .card h3{font-size:17px}
 .feat code{font-family:var(--mono);font-size:.92em;color:var(--copper-lt)}
+
+/* ---------- depth and motion layer ---------- */
+body{position:relative}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(600px 420px at 12% 18%,rgba(208,138,74,.10),transparent 70%),
+   radial-gradient(700px 500px at 88% 62%,rgba(30,140,60,.22),transparent 70%),
+   radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.55),transparent 60%)}
+nav{box-shadow:0 6px 24px rgba(0,0,0,.35)}
+.hero{position:relative;padding:72px 0 84px;
+  background:
+   radial-gradient(520px 320px at 22% 38%,rgba(208,138,74,.22),transparent 70%),
+   radial-gradient(ellipse at 80% 0%,rgba(16,110,44,.9) 0%,rgba(5,73,26,.55) 55%,rgba(3,53,18,.92) 100%)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero .wrap{position:relative;z-index:1}
+.hero svg.lockup{filter:drop-shadow(0 6px 18px rgba(0,0,0,.45)) drop-shadow(0 0 22px rgba(208,138,74,.25))}
+.hero p.tag{text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.btn{transition:transform .18s,box-shadow .18s,background .18s}
+.btn.primary{background:linear-gradient(180deg,var(--copper-lt),var(--copper) 55%,var(--copper-dk));box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 8px 20px rgba(208,138,74,.28),0 2px 4px rgba(0,0,0,.4)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 12px 28px rgba(208,138,74,.4),0 3px 6px rgba(0,0,0,.4)}
+.btn.ghost{background:rgba(3,53,18,.5);box-shadow:0 6px 16px rgba(0,0,0,.3)}
+.btn.ghost:hover{transform:translateY(-2px)}
+h2 small::after{content:"";display:block;width:56px;height:2px;margin-top:10px;background:linear-gradient(90deg,var(--copper),transparent);box-shadow:0 0 8px rgba(208,138,74,.6)}
+.badge{background:rgba(208,138,74,.10);box-shadow:0 0 14px rgba(208,138,74,.22)}
+.card,.flag{background:linear-gradient(180deg,#0F5A2A 0%,var(--card) 38%,#08401D 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.07) inset,0 -1px 0 rgba(0,0,0,.35) inset,0 14px 30px rgba(0,0,0,.38),0 3px 6px rgba(0,0,0,.3);
+  transition:transform .22s ease,box-shadow .22s ease,border-color .22s}
+.card:hover{transform:translateY(-5px);background:linear-gradient(180deg,#11622E 0%,var(--card-hi) 40%,#0A4721 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.09) inset,0 22px 40px rgba(0,0,0,.45),0 0 0 1px var(--copper),0 0 26px rgba(208,138,74,.22)}
+.card .ico.logo img{box-shadow:0 6px 14px rgba(0,0,0,.45),0 0 0 1px rgba(208,138,74,.35)}
+.flag .art{box-shadow:inset 0 4px 18px rgba(0,0,0,.5)}
+.shop span{box-shadow:0 6px 14px rgba(0,0,0,.28);transition:transform .2s,border-color .2s}
+.shop span:hover{transform:translateY(-2px);border-color:var(--copper)}
+#os{position:relative;margin:30px 0;padding:56px 0;background:linear-gradient(180deg,rgba(2,30,11,.75),rgba(3,42,16,.55));
+  box-shadow:0 1px 0 var(--line),0 -1px 0 var(--line),inset 0 18px 40px rgba(0,0,0,.35),inset 0 -18px 40px rgba(0,0,0,.35)}
+.os-main{box-shadow:0 24px 50px rgba(0,0,0,.5),0 0 0 1px rgba(208,138,74,.25),0 0 40px rgba(208,138,74,.12);transition:transform .25s,box-shadow .25s}
+.os-main:hover{transform:translateY(-4px) scale(1.005);box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 0 1px var(--copper),0 0 50px rgba(208,138,74,.2)}
+.contact{background:radial-gradient(ellipse at 50% 0%,rgba(208,138,74,.16),transparent 60%),linear-gradient(180deg,#05451A,var(--pine-deep));
+  box-shadow:0 24px 50px rgba(0,0,0,.45),0 0 40px rgba(208,138,74,.15)}
+.lightbox img{box-shadow:0 20px 50px rgba(0,0,0,.6)}
+/* reveal on scroll (only when scripts run) */
+.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.card:hover,.btn:hover,.os-main:hover{transform:none}html{scroll-behavior:auto}}
 </style>
+<script>
+document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',()=>{
+  const els=document.querySelectorAll('section h2, .lead, .grid > .card, .feat > .card, .flag, .os-main, .shop, .about > *, .contact');
+  els.forEach((el,i)=>{el.classList.add('reveal');el.style.transitionDelay=(el.matches('.card')?(i%3)*90:0)+'ms'});
+  if(!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(()=>{t.classList.remove('reveal','in');t.style.transitionDelay=''},900)}}),{rootMargin:'0px 0px -8% 0px'});
+  els.forEach(e=>io.observe(e));
+});
+</script>
 </head>
 <body>
 
@@ -219,7 +273,7 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   </div>
 </section>
 
-<section id="os" style="padding-top:8px">
+<section id="os">
   <div class="wrap">
     <h2><small><b>J2</b>The operating system</small>CopperPine OS</h2>
     <span class="badge">Almost at 1.0 · final testing</span>
