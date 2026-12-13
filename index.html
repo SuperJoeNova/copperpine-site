@@ -83,12 +83,17 @@ h2 small b{color:var(--copper-lt);font-weight:500;margin-right:8px}
 .card .ico.logo img{width:44px;height:44px;border-radius:10px;display:block}
 /* Screenshot slideshow: hidden until the card is hovered or focused; add <div class="shots"><img>…</div> inside a card */
 .card{position:relative}
-.card .shots{position:absolute;inset:0;border-radius:inherit;overflow:hidden;opacity:0;transition:opacity .35s;pointer-events:none;background:#04260F}
+.card .shots{position:absolute;inset:0;border-radius:inherit;overflow:hidden;opacity:0;transition:opacity .35s;pointer-events:none;background:#04260F;cursor:zoom-in}
+.card:hover .shots,.card:focus-within .shots{pointer-events:auto}
+.card .shots::after{content:"Click to enlarge";position:absolute;right:10px;bottom:10px;font:600 11px/1 var(--mono);letter-spacing:.06em;color:#F3E3CF;background:rgba(4,38,15,.85);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.more{display:inline-block;margin-top:10px;font:600 12px/1 var(--mono);letter-spacing:.06em;color:var(--copper,#D08A4A);text-decoration:none}
+@media (hover:hover){.more{display:none}}
 .card:hover .shots,.card:focus-within .shots,.card:focus .shots{opacity:1}
 .card .shots img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;animation:shot3 9s infinite}
 .card .shots.pixel img{image-rendering:pixelated;padding:18px;box-sizing:border-box}
 .card .shots img:nth-child(2){animation-delay:3s}.card .shots img:nth-child(3){animation-delay:6s}
 .card .shots.two img{animation-name:shot2;animation-duration:7s}.card .shots.two img:nth-child(2){animation-delay:3.5s}
+.card .shots img:only-child{animation:none;opacity:1;object-fit:cover}
 @keyframes shot3{0%,31%{opacity:1}35%,100%{opacity:0}}
 @keyframes shot2{0%,47%{opacity:1}52%,100%{opacity:0}}
 @media (hover:none){.card .shots{display:none}}
@@ -123,6 +128,19 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 .os-shots img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .os-shots figcaption{font-size:14px;color:var(--muted);padding:10px 14px}
 @media (max-width:620px){.os-shots{grid-template-columns:1fr}}
+.os-main{display:block;margin:6px 0 10px;border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:zoom-in}
+.os-main img{display:block;width:100%;height:auto}
+.os-note{font-size:13px;color:var(--muted);margin:0 0 22px}
+/* Lightbox: opens with #view-…, closes with #close */
+.lightbox{display:none;position:fixed;inset:0;z-index:50;background:rgba(2,18,8,.94);overflow-y:auto;padding:56px 16px 40px}
+.lightbox:target{display:block}
+.lightbox .lb-in{max-width:1200px;margin:0 auto;display:grid;gap:22px}
+.lightbox h3{margin:0;font-size:20px}
+.lightbox figure{margin:0}
+.lightbox img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#04260F}
+.lightbox.pixel img{image-rendering:pixelated;max-width:640px;margin:0 auto}
+.lightbox figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.lightbox .lb-close{position:fixed;top:12px;right:16px;font:600 13px/1 var(--mono);letter-spacing:.06em;color:#F3E3CF;text-decoration:none;background:#0B4A22;border:1px solid var(--line);border-radius:8px;padding:10px 14px}
 .feat{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .feat .card h3{font-size:17px}
 .feat code{font-family:var(--mono);font-size:.92em;color:var(--copper-lt)}
@@ -178,21 +196,24 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
         <h3>CopperPine Studio</h3>
         <p>Drop in your KiCad boards and 3D-printed parts and put the whole build together before you order a thing. Spin it around, check the fit, catch the "wait, that won't fit" moments early.</p>
         <span class="meta">Android · Windows · Linux</span>
-        <div class="shots two" aria-hidden="true"><img src="assets/shots/studio-1.jpg" alt="" loading="lazy"><img src="assets/shots/studio-2.jpg" alt="" loading="lazy"></div>
+        <a class="more" href="#view-studio">Screenshots ›</a>
+        <a href="#view-studio" class="shots two" aria-label="Enlarge CopperPine Studio screenshots"><img src="assets/shots/studio-1.jpg" alt="" loading="lazy"><img src="assets/shots/studio-2.jpg" alt="" loading="lazy"></a>
       </div>
       <div class="card" tabindex="0">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#D08A4A" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="6"/><rect x="8" y="6" width="8" height="6" rx="1.5"/><circle cx="9" cy="16" r="1"/><circle cx="12" cy="17.5" r="1"/><circle cx="15" cy="16" r="1"/></svg></div>
         <h3>TUMTUM</h3>
         <p>A pocket-size virtual pet for kids. You don't pick your creature: you care for an egg, and how you treat it decides what hatches. Then it grows up, builds its own little world and heads out on adventures.</p>
         <span class="meta">Custom board · game in progress</span>
-        <div class="shots pixel" aria-hidden="true"><img src="assets/shots/tumtum-1.png" alt="" loading="lazy"><img src="assets/shots/tumtum-2.png" alt="" loading="lazy"><img src="assets/shots/tumtum-3.png" alt="" loading="lazy"></div>
+        <a class="more" href="#view-tumtum">Screenshots ›</a>
+        <a href="#view-tumtum" class="shots pixel" aria-label="Enlarge TUMTUM screenshots"><img src="assets/shots/tumtum-1.png" alt="" loading="lazy"><img src="assets/shots/tumtum-2.png" alt="" loading="lazy"><img src="assets/shots/tumtum-3.png" alt="" loading="lazy"></a>
       </div>
       <div class="card" tabindex="0">
         <div class="ico logo"><img src="assets/midi-mage-logo.png" alt="MIDI Mage logo" width="44" height="44"></div>
         <h3>MIDI Mage</h3>
         <p>Plug in a MIDI keyboard and build your own synths from scratch, then record full songs on 8 tracks with drums, a mixer and effects. Free and open source.</p>
         <span class="meta">Linux · Windows · open source</span>
-        <div class="shots two" aria-hidden="true"><img src="assets/shots/midi-mage-1.jpg" alt="" loading="lazy"><img src="assets/shots/midi-mage-2.jpg" alt="" loading="lazy"></div>
+        <a class="more" href="#view-midi-mage">Screenshots ›</a>
+        <a href="#view-midi-mage" class="shots two" aria-label="Enlarge MIDI Mage screenshots"><img src="assets/shots/midi-mage-1.jpg" alt="" loading="lazy"><img src="assets/shots/midi-mage-2.jpg" alt="" loading="lazy"></a>
       </div>
     </div>
   </div>
@@ -204,15 +225,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
     <span class="badge">Almost at 1.0 · final testing</span>
     <p class="lead">A Linux system that CopperPine built from scratch, one piece at a time, for gaming, streaming and making things. It wears the classic CopperPine look, in copper and forest green.</p>
 
-    <!-- Screenshots go here once the new CopperPine OS look is captured (the old HUD previews were removed). -->
+    <a class="os-main" href="#view-os" aria-label="Enlarge CopperPine OS screenshots"><img src="assets/os/desktop-start.jpg" alt="CopperPine OS desktop with the START menu open next to a projects folder" width="1600" height="900"></a>
+    <p class="os-note">Preview screens from testing. The look is still getting its final polish.</p>
 
     <div class="feat">
       <div class="card"><h3>Built from the ground up</h3><p>Every part is compiled from source, following Linux From Scratch. Scripts turn each step into a recipe, so the whole system rebuilds with one command.</p></div>
       <div class="card"><h3>Updates you can undo</h3><p>The system updates as one sealed image and keeps the last version in a second slot. If a new version fails to start three times, it rolls back on its own.</p></div>
-      <div class="card"><h3>Ready for games</h3><p>KDE Plasma on Wayland with the NVIDIA driver built in. Steam runs Windows games through Proton.</p></div>
+      <div class="card" tabindex="0"><h3>Ready for games</h3><p>KDE Plasma on Wayland with the NVIDIA driver built in. Steam runs Windows games through Proton.</p><a href="#view-os" class="shots" aria-label="Enlarge CopperPine OS screenshots"><img src="assets/os/system-tab.jpg" alt="" loading="lazy"></a></div>
       <div class="card"><h3>Ready to stream</h3><p>OBS records and streams with the graphics card's own encoder, and PipeWire handles audio and screen capture.</p></div>
       <div class="card"><h3>Ready for projects</h3><p>Apps like KiCad and Arduino IDE come from Flathub. There's also a built-in Arch box with the AUR, Podman containers, and a USB check that says what you just plugged in.</p></div>
-      <div class="card"><h3>Starts bare, grows with you</h3><p>No preloaded apps. A Welcome page offers the usual ones, like Steam and OBS, in one click each.</p></div>
+      <div class="card" tabindex="0"><h3>Starts bare, grows with you</h3><p>No preloaded apps. A Welcome page offers the usual ones, like Steam and OBS, in one click each.</p><a href="#view-os" class="shots" aria-label="Enlarge CopperPine OS screenshots"><img src="assets/os/welcome.jpg" alt="" loading="lazy"></a></div>
       <div class="card"><h3>One command, <code>pine</code></h3><p>Install apps, update everything, check the hardware, read errors in plain words or roll back to the last version, all from one command.</p></div>
     </div>
   </div>
@@ -298,5 +320,25 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
   </div>
 </footer>
 
+
+<div class="lightbox" id="view-studio" role="dialog" aria-label="CopperPine Studio screenshots"><a class="lb-close" href="#close">Close ✕</a><div class="lb-in"><h3>CopperPine Studio</h3>
+  <figure><img src="assets/shots/studio-1.jpg" alt="CopperPine Studio home screen with saved builds" loading="lazy"><figcaption>Home: start a build, import a project, or open a board viewer.</figcaption></figure>
+  <figure><img src="assets/shots/studio-2.jpg" alt="An exploded 3D view of a handheld build with boards, parts and case" loading="lazy"><figcaption>A whole build in 3D, exploded so you can see how it all fits.</figcaption></figure>
+</div></div>
+<div class="lightbox pixel" id="view-tumtum" role="dialog" aria-label="TUMTUM screenshots"><a class="lb-close" href="#close">Close ✕</a><div class="lb-in"><h3>TUMTUM</h3>
+  <figure><img src="assets/shots/tumtum-1.png" alt="Pixel-art egg in a grassy clearing with a campfire and pond" loading="lazy"></figure>
+  <figure><img src="assets/shots/tumtum-2.png" alt="Pixel-art sunset scene with a timing bar" loading="lazy"></figure>
+  <figure><img src="assets/shots/tumtum-3.png" alt="A grid of pixel-art TUMTUM creatures" loading="lazy"></figure>
+</div></div>
+<div class="lightbox" id="view-midi-mage" role="dialog" aria-label="MIDI Mage screenshots"><a class="lb-close" href="#close">Close ✕</a><div class="lb-in"><h3>MIDI Mage</h3>
+  <figure><img src="assets/shots/midi-mage-1.jpg" alt="MIDI Mage piano roll with eight tracks and the keyboard knobs" loading="lazy"><figcaption>Eight tracks, a piano roll, and your keyboard's knobs mapped to the sound.</figcaption></figure>
+  <figure><img src="assets/shots/midi-mage-2.jpg" alt="MIDI Mage synth builder with the patch cable wiring window open" loading="lazy"><figcaption>Build a synth block by block, then wire it up with patch cables.</figcaption></figure>
+</div></div>
+<div class="lightbox" id="view-os" role="dialog" aria-label="CopperPine OS screenshots"><a class="lb-close" href="#close">Close ✕</a><div class="lb-in"><h3>CopperPine OS</h3>
+  <figure><img src="assets/os/desktop-start.jpg" alt="CopperPine OS desktop with the START menu open next to a projects folder" loading="lazy"><figcaption>The START menu and the top bar.</figcaption></figure>
+  <figure><img src="assets/os/welcome.jpg" alt="Welcome window offering one-click installs of Steam, OBS Studio and other apps" loading="lazy"><figcaption>Welcome: the usual apps in one click, straight from Flathub.</figcaption></figure>
+  <figure><img src="assets/os/system-tab.jpg" alt="SYSTEM tab with gauges for CPU, memory, GPU and temperature" loading="lazy"><figcaption>SYSTEM: live gauges for CPU, memory, GPU and temperature.</figcaption></figure>
+</div></div>
+<script>addEventListener('keydown',e=>{if(e.key==='Escape'&&location.hash.startsWith('#view-'))location.hash='close'})</script>
 </body>
 </html>
