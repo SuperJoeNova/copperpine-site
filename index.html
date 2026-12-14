@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CopperPine Collective</title>
-<meta name="description" content="Hardware and software for people who build things, made in upstate New York.">
+<meta name="description" content="A hardware and software co-op that brings people together to build great things.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="CopperPine Collective">
-<meta property="og:description" content="Hardware and software for people who build things, made in upstate New York.">
+<meta property="og:description" content="A hardware and software co-op that brings people together to build great things.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@400;500;700&display=swap">
@@ -202,6 +202,10 @@ h2 small::after{content:"";display:block;width:56px;height:2px;margin-top:10px;b
 @keyframes lkdraw{to{stroke-dashoffset:0}}
 .brand img{width:38px;height:38px;filter:drop-shadow(0 0 6px rgba(208,138,74,.45))}
 @media (prefers-reduced-motion:reduce){.lk-trace{animation:none;stroke-dashoffset:0}}
+
+.hero p.tag strong{display:block;font-size:clamp(24px,3.6vw,34px);font-weight:700;color:var(--cream);letter-spacing:-.01em}
+.hero p.tag .tag-sub{display:inline-block;margin-top:10px;max-width:640px;color:var(--muted);font-size:clamp(17px,2.2vw,20px)}
+.hero p.tag{max-width:760px}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -220,8 +224,9 @@ addEventListener('DOMContentLoaded',()=>{
   <div class="wrap">
     <a class="brand" href="#top"><img src="assets/pine.svg" alt="">CopperPine</a>
     <ul>
+      <li><a href="#join">Join</a></li>
       <li><a href="#projects">Projects</a></li>
-      <li><a href="#os">OS</a></li>
+      <li class="hide-sm"><a href="#os">OS</a></li>
       <li class="hide-sm"><a href="#workshop">Workshop</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="#contact">Contact</a></li>
@@ -240,10 +245,10 @@ addEventListener('DOMContentLoaded',()=>{
         <text x="202" y="264" font-size="24" font-weight="500" fill="#F3EDE2" textLength="556" lengthAdjust="spacing">COLLECTIVE</text>
       </g>
     </svg>
-    <p class="tag">Hardware and software for people who build things, made in upstate New York.</p>
+    <p class="tag"><strong>Bringing people together to build great things.</strong><br><span class="tag-sub">A hardware and software co-op where you can share an idea, pitch in on a project, or join as a member-owner.</span></p>
     <div class="btns">
-      <a class="btn primary" href="#projects">See the projects</a>
-      <a class="btn ghost" href="#os">Meet CopperPine OS</a>
+      <a class="btn primary" href="#join">Get involved</a>
+      <a class="btn ghost" href="#projects">See the projects</a>
     </div>
   </div>
 </header>
@@ -253,10 +258,40 @@ addEventListener('DOMContentLoaded',()=>{
   <circle cx="600" cy="4" r="4" fill="#D08A4A"/>
 </svg>
 
+<section id="join" style="scroll-margin-top:60px">
+  <div class="wrap">
+    <h2><small><b>J1</b>Build with us</small>Ways to get involved</h2>
+    <p class="lead">CopperPine is a collective first. Projects get better with more people around the bench, so there's room for you whether you have five minutes or a whole weekend.</p>
+    <div class="grid">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#D08A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2V16h5.2v-.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></div>
+        <h3>Bring an idea</h3>
+        <p>Got a tool you wish existed? Pitch it, talk it through with others, and sketch it out together. The good ones turn into projects.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#D08A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
+        <h3>Pitch in on a project</h3>
+        <p>Test a build, report a bug, help with a board or some code. MIDI Mage is open source, and every project welcomes another set of eyes.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#D08A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6 1.5 0 2.9.6 4 1.5A6 6 0 0 1 16 14c3.3 0 6 2.7 6 6"/></svg></div>
+        <h3>Join the co-op</h3>
+        <p>Become a member-owner. The people who build CopperPine own it, share in the decisions and get a real share of what the work becomes.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#D08A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></div>
+        <h3>Hang out and chat</h3>
+        <p>A CopperPine community chat is opening soon, a place to share builds, ask questions and find people to make things with.</p>
+        <span class="meta">Opening soon</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="projects">
   <div class="wrap">
-    <h2><small><b>J1</b>What we build</small>Projects</h2>
-    <p class="lead">Every CopperPine project starts with a tool that should exist and doesn't. Here's what's on the bench right now.</p>
+    <h2><small><b>J2</b>What we build</small>Projects</h2>
+    <p class="lead">Every CopperPine project starts with a tool that should exist and doesn't. Here's what's on the bench right now, and each one is open to ideas and helping hands.</p>
 
     <div class="grid">
       <div class="card" tabindex="0">
@@ -289,7 +324,7 @@ addEventListener('DOMContentLoaded',()=>{
 
 <section id="os">
   <div class="wrap">
-    <h2><small><b>J2</b>The operating system</small>CopperPine OS</h2>
+    <h2><small><b>J3</b>The operating system</small>CopperPine OS</h2>
     <span class="badge">Almost at 1.0 · final testing</span>
     <p class="lead">A Linux system that CopperPine built from scratch, one piece at a time, for gaming, streaming and making things. It wears the classic CopperPine look, in copper and forest green.</p>
 
@@ -310,7 +345,7 @@ addEventListener('DOMContentLoaded',()=>{
 
 <section id="workshop" style="padding-top:8px">
   <div class="wrap">
-    <h2><small><b>J3</b>On the bench</small>In the workshop</h2>
+    <h2><small><b>J4</b>On the bench</small>In the workshop</h2>
     <p class="lead">Longer-term builds we're chipping away at.</p>
     <div class="shop">
       <span><b>CopperPine Hub</b> · one app for stream docks and keyboards: buttons, lights, screens, macros</span>
@@ -321,7 +356,7 @@ addEventListener('DOMContentLoaded',()=>{
 
 <section id="switcher" style="padding-top:8px;scroll-margin-top:60px">
   <div class="wrap">
-    <h2><small><b>J4</b>On the drawing board</small>The AV switcher</h2>
+    <h2><small><b>J5</b>On the drawing board</small>The AV switcher</h2>
     <div class="flag">
       <div class="art" aria-hidden="true">
         <!-- simple board illustration: AV switcher -->
@@ -354,15 +389,15 @@ addEventListener('DOMContentLoaded',()=>{
 
 <section id="about">
   <div class="wrap">
-    <h2><small><b>J5</b>Who's behind it</small>About the collective</h2>
+    <h2><small><b>J6</b>Who we are</small>About the collective</h2>
     <div class="about">
       <div>
-        <p class="lead" style="margin-bottom:14px">CopperPine Collective is a small hardware and software studio in upstate New York. It designs the boards, solders them up and builds the apps that go with them, all under one roof.</p>
-        <p style="margin:0">The name packs in the whole craft: copper for the traces on every board, pine for the resin in solder, and the pine woods of upstate New York. CopperPine builds things that feel solid and simple but are easy to bend into whatever you need, kind of like copper.</p>
+        <p class="lead" style="margin-bottom:14px">CopperPine Collective is a cooperative for people who love to build. Boards, apps, games and the tools in between get dreamed up, designed, soldered and coded together, and anyone can bring an idea to the table.</p>
+        <p style="margin:0">The name packs in the craft: copper for the traces on every board and pine for the resin in solder, with a nod to the upstate New York woods where it started. Like copper, the work aims to be solid and simple but easy to bend into whatever people need.</p>
       </div>
       <div class="card">
         <h3 style="margin-top:0">Why a co-op?</h3>
-        <p>CopperPine is a cooperative, so the people who build it own it. It's small for now, and anyone who joins and helps make things gets a real share, not just a thank-you.</p>
+        <p>Because the people who build CopperPine own it. Members have a say in what gets made and a real share in it, not just a thank-you. It's small and just getting started, so there's plenty of room to shape it.</p>
       </div>
     </div>
   </div>
@@ -371,8 +406,8 @@ addEventListener('DOMContentLoaded',()=>{
 <section id="contact" style="padding-top:8px">
   <div class="wrap">
     <div class="contact">
-      <h2>Say hello</h2>
-      <p>Questions about a project, ideas, or want to hear when something launches? We'd love to hear from you at hello@copperpinecollective.com.</p>
+      <h2>Come build with us</h2>
+      <p>Got an idea, want to help on a project, or curious about joining the co-op? We'd love to hear from you at hello@copperpinecollective.com.</p>
       <div class="btns" style="justify-content:center">
         <a class="btn primary" href="mailto:hello@copperpinecollective.com">Email us</a>
         <a class="btn ghost" href="https://github.com/SuperJoeNova">Follow on GitHub</a>
@@ -383,8 +418,8 @@ addEventListener('DOMContentLoaded',()=>{
 
 <footer>
   <div class="wrap">
-    <span>© 2026 CopperPine Collective · New York</span>
-    <span>A worker-owned New York cooperative.</span>
+    <span>© 2026 CopperPine Collective</span>
+    <span>A worker-owned cooperative · New York</span>
   </div>
 </footer>
 
