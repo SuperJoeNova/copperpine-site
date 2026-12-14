@@ -325,7 +325,7 @@ addEventListener('DOMContentLoaded',()=>{
         <h3>MIDI Mage <span class="pre">Pre-release</span></h3>
         <p>Plug in a MIDI keyboard and build your own synths from scratch, then record full songs on 8 tracks with drums, a mixer and effects. Free and open source.</p>
         <span class="meta">Linux · Windows · open source</span>
-        <div class="dl" id="mm-dl"><span class="dl-h">Pre-release for testers</span><a data-ext=".zip" href="https://github.com/SuperJoeNova/midi-mage-releases/releases/latest">Windows</a></div>
+        <div class="dl" id="mm-dl"><span class="dl-h">Pre-release for testers</span><a data-ext=".zip" href="https://github.com/SuperJoeNova/midi-mage-releases/releases/latest">Windows</a><a data-ext=".tar.gz" href="https://github.com/SuperJoeNova/midi-mage-releases/releases/latest">Linux</a></div>
         <a class="more" href="#view-midi-mage">Screenshots ›</a>
         <a href="#view-midi-mage" class="shots two" aria-label="Enlarge MIDI Mage screenshots"><img src="assets/shots/midi-mage-1.jpg" alt="" loading="lazy"><img src="assets/shots/midi-mage-2.jpg" alt="" loading="lazy"></a>
       </div>
@@ -462,7 +462,7 @@ fetch("https://api.github.com/repos/SuperJoeNova/copperpine-studio-releases/rele
 box.querySelectorAll("a[data-ext]").forEach(function(a){var ext=a.getAttribute("data-ext");rel.assets.forEach(function(f){if(f.name.slice(-ext.length)===ext){a.href=f.browser_download_url;var m=f.name.match(/(\d+\.\d+\.\d+)/);if(m)ver=m[1];}});});
 if(ver)box.querySelector(".dl-h").textContent="Download "+ver;}).catch(function(){});})();
 (function(){var box=document.getElementById("mm-dl");if(!box||!window.fetch)return;
-fetch("https://api.github.com/repos/SuperJoeNova/midi-mage-releases/releases?per_page=5").then(function(r){return r.ok?r.json():null}).then(function(list){if(!list||!list.length)return;var rel=list[0];var a=box.querySelector("a[data-ext]");(rel.assets||[]).forEach(function(f){if(/\.zip$/i.test(f.name)){a.href=f.browser_download_url;var m=f.name.match(/(\d+\.\d+\.\d+)/);if(m)box.querySelector(".dl-h").textContent="Pre-release "+m[1]+" for testers";}});}).catch(function(){});})();
+fetch("https://api.github.com/repos/SuperJoeNova/midi-mage-releases/releases?per_page=5").then(function(r){return r.ok?r.json():null}).then(function(list){if(!list||!list.length)return;var rel=list[0];box.querySelectorAll("a[data-ext]").forEach(function(a){var ext=a.getAttribute("data-ext").toLowerCase();(rel.assets||[]).forEach(function(f){if(f.name.toLowerCase().slice(-ext.length)===ext){a.href=f.browser_download_url;var m=f.name.match(/(\d+\.\d+\.\d+)/);if(m)box.querySelector(".dl-h").textContent="Pre-release "+m[1]+" for testers";}});});}).catch(function(){});})();
 </script>
 </body>
 </html>
