@@ -83,6 +83,7 @@ h2 small b{color:var(--copper-lt);font-weight:500;margin-right:8px}
 .card .ico.logo img{width:44px;height:44px;border-radius:10px;display:block}
 /* Screenshot slideshow: hidden until the card is hovered or focused; add <div class="shots"><img>…</div> inside a card */
 .card{position:relative}
+.card h3 .pre{display:inline-block;vertical-align:middle;margin-left:8px;font-family:var(--mono);font-size:10.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:4px;border:1px solid var(--copper);color:var(--copper-lt);background:rgba(208,138,74,.10)}
 a.card-link{color:inherit;text-decoration:none;cursor:pointer}
 a.card-link:hover,a.card-link:focus-visible{border-color:var(--copper,#D08A4A)}
 .card .shots{position:absolute;inset:0;border-radius:inherit;overflow:hidden;opacity:0;transition:opacity .35s;pointer-events:none;background:#04260F;cursor:zoom-in}
@@ -321,9 +322,10 @@ addEventListener('DOMContentLoaded',()=>{
       </div>
       <div class="card" tabindex="0">
         <div class="ico logo"><img src="assets/midi-mage-logo.png" alt="MIDI Mage logo" width="44" height="44"></div>
-        <h3>MIDI Mage</h3>
+        <h3>MIDI Mage <span class="pre">Pre-release</span></h3>
         <p>Plug in a MIDI keyboard and build your own synths from scratch, then record full songs on 8 tracks with drums, a mixer and effects. Free and open source.</p>
         <span class="meta">Linux · Windows · open source</span>
+        <div class="dl" id="mm-dl"><span class="dl-h">Pre-release for testers</span><a data-ext=".zip" href="https://github.com/SuperJoeNova/midi-mage-releases/releases/latest">Windows</a></div>
         <a class="more" href="#view-midi-mage">Screenshots ›</a>
         <a href="#view-midi-mage" class="shots two" aria-label="Enlarge MIDI Mage screenshots"><img src="assets/shots/midi-mage-1.jpg" alt="" loading="lazy"><img src="assets/shots/midi-mage-2.jpg" alt="" loading="lazy"></a>
       </div>
@@ -459,6 +461,8 @@ addEventListener('DOMContentLoaded',()=>{
 fetch("https://api.github.com/repos/SuperJoeNova/copperpine-studio-releases/releases/latest").then(function(r){return r.ok?r.json():null}).then(function(rel){if(!rel||!rel.assets)return;var ver=null;
 box.querySelectorAll("a[data-ext]").forEach(function(a){var ext=a.getAttribute("data-ext");rel.assets.forEach(function(f){if(f.name.slice(-ext.length)===ext){a.href=f.browser_download_url;var m=f.name.match(/(\d+\.\d+\.\d+)/);if(m)ver=m[1];}});});
 if(ver)box.querySelector(".dl-h").textContent="Download "+ver;}).catch(function(){});})();
+(function(){var box=document.getElementById("mm-dl");if(!box||!window.fetch)return;
+fetch("https://api.github.com/repos/SuperJoeNova/midi-mage-releases/releases?per_page=5").then(function(r){return r.ok?r.json():null}).then(function(list){if(!list||!list.length)return;var rel=list[0];var a=box.querySelector("a[data-ext]");(rel.assets||[]).forEach(function(f){if(/\.zip$/i.test(f.name)){a.href=f.browser_download_url;var m=f.name.match(/(\d+\.\d+\.\d+)/);if(m)box.querySelector(".dl-h").textContent="Pre-release "+m[1]+" for testers";}});}).catch(function(){});})();
 </script>
 </body>
 </html>
