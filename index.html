@@ -100,6 +100,11 @@ h2 small b{color:var(--copper-lt);font-weight:500;margin-right:8px}
 
 .card h3{margin:0 0 6px;font-size:19px}
 .card p{margin:0 0 12px;color:var(--muted);font-size:15.5px;flex:1}
+.card .dl{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
+.card .dl-h{width:100%;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#B9C9BC);margin-bottom:2px}
+.card .dl a{font:600 12px/1 var(--mono);color:#F3E3CF;text-decoration:none;background:linear-gradient(180deg,#B8743A,#8E5526);border:1px solid #D08A4A;border-radius:6px;padding:8px 10px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.card .dl a:hover,.card .dl a:focus-visible{background:linear-gradient(180deg,#D08A4A,#A8642F)}
+.card:has(.dl:hover) .shots,.card:has(.dl a:focus-visible) .shots{opacity:0;pointer-events:none}
 .card .meta{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--copper-lt)}
 
 /* workshop: parts drawn like silkscreen outlines */
@@ -299,6 +304,7 @@ addEventListener('DOMContentLoaded',()=>{
         <h3>CopperPine Studio</h3>
         <p>Drop in your KiCad boards and 3D-printed parts and put the whole build together before you order a thing. Spin it around, check the fit, catch the "wait, that won't fit" moments early.</p>
         <span class="meta">Android · Windows · Linux</span>
+        <div class="dl"><span class="dl-h">Download 1.1.2</span><a href="https://github.com/SuperJoeNova/copperpine-studio-releases/releases/download/v1.1.2/CopperPine-Studio-Setup-1.1.2.exe">Windows</a><a href="https://github.com/SuperJoeNova/copperpine-studio-releases/releases/download/v1.1.2/CopperPine-Studio-1.1.2-linux-x86_64.AppImage">Linux AppImage</a><a href="https://github.com/SuperJoeNova/copperpine-studio-releases/releases/download/v1.1.2/CopperPine-Studio-1.1.2-linux-x64.tar.gz">Linux .tar.gz</a></div>
         <a class="more" href="#view-studio">Screenshots ›</a>
         <a href="#view-studio" class="shots two" aria-label="Enlarge CopperPine Studio screenshots"><img src="assets/shots/studio-1.jpg" alt="" loading="lazy"><img src="assets/shots/studio-2.jpg" alt="" loading="lazy"></a>
       </div>
