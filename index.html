@@ -114,6 +114,7 @@ a.card-link:hover,a.card-link:focus-visible{border-color:var(--copper,#D08A4A)}
 .shop{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
 .shop span{border:1px dashed rgba(236,233,225,.4);border-radius:6px;padding:9px 14px;font-size:15px;background:rgba(3,53,18,.55)}
 .shop span b{color:var(--copper-lt);font-weight:600}
+.shop-h{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--copper-lt);font-weight:500;margin:26px 0 4px}
 
 /* about */
 .about{display:grid;grid-template-columns:1fr 1fr;gap:28px}
@@ -357,10 +358,16 @@ addEventListener('DOMContentLoaded',()=>{
 <section id="workshop" style="padding-top:8px">
   <div class="wrap">
     <h2><small><b>J4</b>On the bench</small>In the workshop</h2>
-    <p class="lead">Longer-term builds we're chipping away at.</p>
+    <p class="lead">Longer-term builds we're chipping away at, plus the smaller things that come out of the shop.</p>
     <div class="shop">
       <span><b>CopperPine Hub</b> · one app for stream docks and keyboards: buttons, lights, screens, macros</span>
       <span><b>Homebrew console</b> · an original Atari-style system, real 65C02 chip, racing the beam</span>
+    </div>
+    <h3 class="shop-h">Small builds and side projects</h3>
+    <div class="shop">
+      <span><b>Hellbreach</b> · a Doom II mod that plays like Project Zomboid: scavenge, stay fed and calm, dodge the possessed</span>
+      <span><b>Zomboid-style Minecraft mod</b> · scavenging first, the right tool for every job, mining only for the toughest survivors</span>
+      <span><b>BOM Order Optimizer</b> · drop in a board's parts list and get the cheapest orders from the fewest stores</span>
     </div>
   </div>
 </section>
