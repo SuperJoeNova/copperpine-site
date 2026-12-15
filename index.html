@@ -558,7 +558,7 @@ Promise.all(repos.map(function(r){return fetch("https://api.github.com/repos/Sup
 var all=[];lists.forEach(function(l){(l||[]).forEach(function(rel){var name=rel.name||rel.tag_name||"";if(rel.draft||!/\d+\.\d+\.\d+/.test(name))return;all.push(rel)})});
 if(!all.length)return;all.sort(function(a,b){return new Date(b.published_at)-new Date(a.published_at)});
 var ul=box.querySelector(".news-list");all.slice(0,4).forEach(function(rel){var li=document.createElement("li"),a=document.createElement("a"),b=document.createElement("b"),sp=document.createElement("span");
-a.href=rel.html_url;b.textContent=(rel.name||rel.tag_name)+(rel.prerelease?" (pre-release)":"");
+a.href=rel.html_url;b.textContent=(rel.name||rel.tag_name)+(rel.prerelease||/midi-mage/.test(rel.html_url)?" pre-release":"");
 sp.textContent="out "+new Date(rel.published_at).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
 a.append(b,sp);li.append(a);ul.append(li)});box.hidden=false})})();
 </script>
