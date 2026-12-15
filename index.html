@@ -229,6 +229,18 @@ h2 small::after{content:"";display:block;width:56px;height:2px;margin-top:10px;b
   box-shadow:0 -18px 40px rgba(0,0,0,.55)}
 .sheet .trace-bar{margin-top:0}
 @media (prefers-reduced-motion:reduce){.hero{position:relative;top:auto}}
+/* each section slides up over the one before it */
+.sheet > section{position:sticky;top:60px;margin:0;
+  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23D08A4A' stroke-width='2' stroke-opacity='.10' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 40 H70 L90 60 H170 L190 40 H260'/%3E%3Cpath d='M40 0 V90 L60 110 V180'/%3E%3Cpath d='M220 260 V200 L200 180 H120 L100 160 V120'/%3E%3Cpath d='M0 220 H50 L70 200'/%3E%3C/g%3E%3Cg fill='%23D08A4A' fill-opacity='.14'%3E%3Ccircle cx='60' cy='180' r='5'/%3E%3Ccircle cx='100' cy='120' r='5'/%3E%3Ccircle cx='70' cy='200' r='4'/%3E%3C/g%3E%3C/svg%3E") repeat;
+  box-shadow:0 -14px 34px rgba(0,0,0,.5)}
+.sheet > section + section::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;
+  background:linear-gradient(180deg,#E3A46A,#D08A4A 55%,#A9652C);
+  box-shadow:0 0 10px rgba(208,138,74,.5),0 2px 3px rgba(0,0,0,.5)}
+.sheet > section#os{margin:0;background:linear-gradient(180deg,rgba(16,110,44,.18),rgba(16,110,44,.08)),var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23D08A4A' stroke-width='2' stroke-opacity='.10' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 40 H70 L90 60 H170 L190 40 H260'/%3E%3Cpath d='M40 0 V90 L60 110 V180'/%3E%3Cpath d='M220 260 V200 L200 180 H120 L100 160 V120'/%3E%3Cpath d='M0 220 H50 L70 200'/%3E%3C/g%3E%3Cg fill='%23D08A4A' fill-opacity='.14'%3E%3Ccircle cx='60' cy='180' r='5'/%3E%3Ccircle cx='100' cy='120' r='5'/%3E%3Ccircle cx='70' cy='200' r='4'/%3E%3C/g%3E%3C/svg%3E") repeat;
+  box-shadow:0 -14px 34px rgba(0,0,0,.5)}
+.sheet > footer{position:relative;background:var(--bg)}
+.sheet > section > .wrap{position:relative}
+@media (prefers-reduced-motion:reduce){.sheet > section{position:relative;top:auto}}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -379,7 +391,7 @@ addEventListener('DOMContentLoaded',()=>{
   </div>
 </section>
 
-<section id="workshop" style="padding-top:8px">
+<section id="workshop">
   <div class="wrap">
     <h2><small><b>J4</b>On the bench</small>In the workshop</h2>
     <p class="lead">Longer-term builds we're chipping away at, plus the smaller things that come out of the shop.</p>
@@ -396,7 +408,7 @@ addEventListener('DOMContentLoaded',()=>{
   </div>
 </section>
 
-<section id="switcher" style="padding-top:8px;scroll-margin-top:60px">
+<section id="switcher" style="scroll-margin-top:60px">
   <div class="wrap">
     <h2><small><b>J5</b>On the drawing board</small>The AV switcher</h2>
     <div class="flag">
@@ -445,7 +457,7 @@ addEventListener('DOMContentLoaded',()=>{
   </div>
 </section>
 
-<section id="contact" style="padding-top:8px">
+<section id="contact">
   <div class="wrap">
     <div class="contact">
       <h2>Come build with us</h2>
@@ -500,11 +512,12 @@ fetch("https://api.github.com/repos/SuperJoeNova/midi-mage-releases/releases?per
 /* as the page slides up over the logo, the logo sinks back a little */
 (function(){var h=document.querySelector(".hero");if(!h||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 var w=h.querySelector(".wrap"),sh=h.querySelector(".hero-shade"),t=false;
-function fit(){h.style.top=Math.min(60,innerHeight-h.offsetHeight)+"px";draw()}
+var secs=document.querySelectorAll(".sheet > section");
+function fit(){h.style.top=Math.min(60,innerHeight-h.offsetHeight)+"px";secs.forEach(function(x){x.style.top=Math.min(60,innerHeight-x.offsetHeight)+"px"});draw()}
 function draw(){t=false;var p=Math.max(0,Math.min(1,scrollY/h.offsetHeight));
 w.style.transform="translateY("+(p*40)+"px) scale("+(1-p*.08)+")";w.style.opacity=1-p*.5;sh.style.opacity=p*.4}
 addEventListener("scroll",function(){if(!t){t=true;requestAnimationFrame(draw)}},{passive:true});
-addEventListener("resize",fit);fit();})();
+addEventListener("resize",fit);addEventListener("load",fit);fit();})();
 </script>
 </body>
 </html>
