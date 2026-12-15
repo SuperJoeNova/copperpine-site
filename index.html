@@ -219,6 +219,16 @@ h2 small::after{content:"";display:block;width:56px;height:2px;margin-top:10px;b
 .hero p.tag strong{display:block;font-size:clamp(24px,3.6vw,34px);font-weight:700;color:var(--cream);letter-spacing:-.01em}
 .hero p.tag .tag-sub{display:inline-block;margin-top:10px;max-width:640px;color:var(--muted);font-size:clamp(17px,2.2vw,20px)}
 .hero p.tag{max-width:760px}
+/* hero stays put, the rest of the page slides up over it */
+.hero{position:sticky;top:60px;z-index:0}
+.hero .wrap{transform-origin:50% 40%;will-change:transform,opacity}
+.hero-shade{position:absolute;inset:0;background:#021A09;opacity:0;pointer-events:none;z-index:2}
+.sheet{position:relative;z-index:1;margin-top:-22px}
+.sheet::before{content:"";position:absolute;left:0;right:0;top:26px;bottom:0;z-index:-1;pointer-events:none;
+  background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg fill='none' stroke='%23D08A4A' stroke-width='2' stroke-opacity='.10' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0 40 H70 L90 60 H170 L190 40 H260'/%3E%3Cpath d='M40 0 V90 L60 110 V180'/%3E%3Cpath d='M220 260 V200 L200 180 H120 L100 160 V120'/%3E%3Cpath d='M0 220 H50 L70 200'/%3E%3C/g%3E%3Cg fill='%23D08A4A' fill-opacity='.14'%3E%3Ccircle cx='60' cy='180' r='5'/%3E%3Ccircle cx='100' cy='120' r='5'/%3E%3Ccircle cx='70' cy='200' r='4'/%3E%3C/g%3E%3C/svg%3E") repeat;
+  box-shadow:0 -18px 40px rgba(0,0,0,.55)}
+.sheet .trace-bar{margin-top:0}
+@media (prefers-reduced-motion:reduce){.hero{position:relative;top:auto}}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -248,6 +258,7 @@ addEventListener('DOMContentLoaded',()=>{
 </nav>
 
 <header class="hero" id="top">
+  <div class="hero-shade" aria-hidden="true"></div>
   <div class="wrap">
     <svg class="lockup" viewBox="0 0 820 290" role="img" aria-label="CopperPine Collective">
       <g transform="translate(0 10)" style="font-family:'Space Grotesk',system-ui,sans-serif">
@@ -266,6 +277,7 @@ addEventListener('DOMContentLoaded',()=>{
   </div>
 </header>
 
+<div class="sheet">
 <div class="trace-bar" aria-hidden="true">
   <span></span>
   <svg viewBox="0 0 220 44" width="220" height="44">
@@ -450,6 +462,7 @@ addEventListener('DOMContentLoaded',()=>{
     <span>A worker-owned cooperative · New York</span>
   </div>
 </footer>
+</div><!-- /sheet -->
 
 
 <div class="lightbox" id="view-studio" role="dialog" aria-label="CopperPine Studio screenshots"><a class="lb-close" href="#close">Close ✕</a><div class="lb-in"><h3>CopperPine Studio</h3>
@@ -479,6 +492,16 @@ box.querySelectorAll("a[data-ext]").forEach(function(a){var ext=a.getAttribute("
 if(ver)box.querySelector(".dl-h").textContent="Download "+ver;}).catch(function(){});})();
 (function(){var box=document.getElementById("mm-dl");if(!box||!window.fetch)return;
 fetch("https://api.github.com/repos/SuperJoeNova/midi-mage-releases/releases?per_page=5").then(function(r){return r.ok?r.json():null}).then(function(list){if(!list||!list.length)return;var rel=list[0];box.querySelectorAll("a[data-ext]").forEach(function(a){var ext=a.getAttribute("data-ext").toLowerCase();(rel.assets||[]).forEach(function(f){if(f.name.toLowerCase().slice(-ext.length)===ext){a.href=f.browser_download_url;var m=f.name.match(/(\d+\.\d+\.\d+)/);if(m)box.querySelector(".dl-h").textContent="Pre-release "+m[1]+" for testers";}});});}).catch(function(){});})();
+</script>
+<script>
+/* as the page slides up over the logo, the logo sinks back a little */
+(function(){var h=document.querySelector(".hero");if(!h||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var w=h.querySelector(".wrap"),sh=h.querySelector(".hero-shade"),t=false;
+function fit(){h.style.top=Math.min(60,innerHeight-h.offsetHeight)+"px";draw()}
+function draw(){t=false;var p=Math.max(0,Math.min(1,scrollY/h.offsetHeight));
+w.style.transform="translateY("+(p*40)+"px) scale("+(1-p*.08)+")";w.style.opacity=1-p*.5;sh.style.opacity=p*.55}
+addEventListener("scroll",function(){if(!t){t=true;requestAnimationFrame(draw)}},{passive:true});
+addEventListener("resize",fit);fit();})();
 </script>
 </body>
 </html>
