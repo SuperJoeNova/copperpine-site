@@ -247,6 +247,10 @@ h2 small::after{content:"";display:block;width:56px;height:2px;margin-top:10px;b
 .sheet > section:not(#contact){margin-bottom:30vh}
 .sheet > section#os{margin-bottom:30vh}
 @media (prefers-reduced-motion:reduce){.sheet > section:not(#contact),.sheet > section#os{margin-bottom:0}}
+/* only the top three panels stack; from the workshop down the page scrolls as one solid sheet */
+.sheet > section#workshop,.sheet > section#switcher,.sheet > section#about,.sheet > section#contact{position:relative;top:auto;margin-bottom:0}
+.sheet > section#switcher,.sheet > section#about,.sheet > section#contact{box-shadow:none}
+.sheet > section#switcher::before,.sheet > section#about::before,.sheet > section#contact::before{display:none}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -518,7 +522,7 @@ fetch("https://api.github.com/repos/SuperJoeNova/midi-mage-releases/releases?per
 /* as the page slides up over the logo, the logo sinks back a little */
 (function(){var h=document.querySelector(".hero");if(!h||matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 var w=h.querySelector(".wrap"),sh=h.querySelector(".hero-shade"),t=false;
-var secs=document.querySelectorAll(".sheet > section");
+var secs=[].filter.call(document.querySelectorAll(".sheet > section"),function(x){return getComputedStyle(x).position==="sticky"});
 function fit(){h.style.top=Math.min(60,innerHeight-h.offsetHeight)+"px";secs.forEach(function(x){x.style.top=Math.min(60,innerHeight-x.offsetHeight)+"px"});draw()}
 function draw(){t=false;var p=Math.max(0,Math.min(1,scrollY/h.offsetHeight));
 w.style.transform="translateY("+(p*40)+"px) scale("+(1-p*.08)+")";w.style.opacity=1-p*.5;sh.style.opacity=p*.4}
