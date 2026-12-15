@@ -8,6 +8,14 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:title" content="CopperPine Collective">
 <meta property="og:description" content="A hardware and software co-op that brings people together to build great things.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://superjoenova.github.io/copperpine-site/">
+<meta property="og:image" content="https://superjoenova.github.io/copperpine-site/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CopperPine Collective: bringing people together to build great things.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://superjoenova.github.io/copperpine-site/assets/og-card.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@400;500;700&display=swap">
@@ -251,6 +259,15 @@ h2 small::after{content:"";display:block;width:56px;height:2px;margin-top:10px;b
 .sheet > section#workshop,.sheet > section#switcher,.sheet > section#about,.sheet > section#contact{position:relative;top:auto;margin-bottom:0}
 .sheet > section#switcher,.sheet > section#about,.sheet > section#contact{box-shadow:none}
 .sheet > section#switcher::before,.sheet > section#about::before,.sheet > section#contact::before{display:none}
+/* latest from the shop */
+.news{margin:6px 0 22px}
+.news-list{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.news-list a{display:flex;align-items:baseline;gap:10px;padding:9px 14px;border:1px solid var(--line);border-radius:8px;background:rgba(4,38,15,.6);text-decoration:none;color:var(--text)}
+.news-list a:hover{border-color:var(--copper)}
+.news-list b{color:var(--copper-lt);font-weight:600}
+.news-list span{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.foot-links a{color:var(--muted)}
+.foot-links a:hover{color:var(--copper-lt)}
 </style>
 <script>
 document.documentElement.classList.add('js');
@@ -404,6 +421,10 @@ addEventListener('DOMContentLoaded',()=>{
 <section id="workshop">
   <div class="wrap">
     <h2><small><b>J4</b>On the bench</small>In the workshop</h2>
+    <div class="news" id="news" hidden>
+      <h3 class="shop-h">Latest from the shop</h3>
+      <ul class="news-list"></ul>
+    </div>
     <p class="lead">Longer-term builds we're chipping away at, plus the smaller things that come out of the shop.</p>
     <div class="shop">
       <span><b>CopperPine Hub</b> · one app for stream docks and keyboards: buttons, lights, screens, macros</span>
@@ -484,7 +505,7 @@ addEventListener('DOMContentLoaded',()=>{
 <footer>
   <div class="wrap">
     <span>© 2026 CopperPine Collective</span>
-    <span>A worker-owned cooperative · New York</span>
+    <span>A worker-owned cooperative · New York · <span class="foot-links"><a href="privacy.html">Privacy</a></span></span>
   </div>
 </footer>
 </div><!-- /sheet -->
@@ -528,6 +549,18 @@ function draw(){t=false;var p=Math.max(0,Math.min(1,scrollY/h.offsetHeight));
 w.style.transform="translateY("+(p*40)+"px) scale("+(1-p*.08)+")";w.style.opacity=1-p*.5;sh.style.opacity=p*.4}
 addEventListener("scroll",function(){if(!t){t=true;requestAnimationFrame(draw)}},{passive:true});
 addEventListener("resize",fit);addEventListener("load",fit);fit();})();
+</script>
+<script>
+/* latest from the shop: newest releases from the public download pages */
+(function(){var box=document.getElementById("news");if(!box||!window.fetch)return;
+var repos=["copperpine-studio-releases","midi-mage-releases"];
+Promise.all(repos.map(function(r){return fetch("https://api.github.com/repos/SuperJoeNova/"+r+"/releases?per_page=4").then(function(x){return x.ok?x.json():[]}).catch(function(){return []})})).then(function(lists){
+var all=[];lists.forEach(function(l){(l||[]).forEach(function(rel){var name=rel.name||rel.tag_name||"";if(rel.draft||!/\d+\.\d+\.\d+/.test(name))return;all.push(rel)})});
+if(!all.length)return;all.sort(function(a,b){return new Date(b.published_at)-new Date(a.published_at)});
+var ul=box.querySelector(".news-list");all.slice(0,4).forEach(function(rel){var li=document.createElement("li"),a=document.createElement("a"),b=document.createElement("b"),sp=document.createElement("span");
+a.href=rel.html_url;b.textContent=(rel.name||rel.tag_name)+(rel.prerelease?" (pre-release)":"");
+sp.textContent="out "+new Date(rel.published_at).toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
+a.append(b,sp);li.append(a);ul.append(li)});box.hidden=false})})();
 </script>
 </body>
 </html>

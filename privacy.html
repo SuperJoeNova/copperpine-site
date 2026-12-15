@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy · CopperPine Collective</title>
+<meta name="description" content="What CopperPine Collective's apps and website send, and where it goes.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Privacy · CopperPine Collective">
+<meta property="og:image" content="https://superjoenova.github.io/copperpine-site/assets/og-card.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--copper:#D08A4A;--copper-lt:#E3A46A;--bg:#063A18;--card:#0B4A22;--text:#F3EDE2;--muted:#B8C6B4;--line:rgba(208,138,74,.38);
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.65}
+a{color:var(--copper-lt)}
+.wrap{max-width:760px;margin:0 auto;padding:0 20px}
+nav{background:rgba(3,53,18,.96);border-bottom:2px solid var(--copper);position:sticky;top:0}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--copper);font-weight:700;font-size:19px}
+.brand img{width:30px;height:30px}
+nav .back{font-family:var(--mono);font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--text);text-decoration:none}
+main{padding:44px 0 60px}
+h1{font-size:clamp(30px,5vw,42px);margin:0 0 6px;letter-spacing:-.01em}
+.date{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin:0 0 26px}
+.lead{font-size:19px;margin:0 0 28px}
+h2{font-size:21px;margin:34px 0 8px;color:var(--copper-lt)}
+ul{padding-left:20px}
+li{margin:6px 0}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:18px 0}
+.box p{margin:0}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-family:var(--mono);font-size:12.5px}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="./"><img src="favicon.svg" alt="">CopperPine</a>
+  <a class="back" href="./">Back to the site</a>
+</div></nav>
+<main><div class="wrap">
+  <h1>Privacy</h1>
+  <p class="date">Last updated December 14, 2026</p>
+  <p class="lead">CopperPine Collective keeps this simple. Our apps have no accounts, no ads and no tracking, and we don't sell or share anything about you.</p>
+
+  <div class="box"><p>This page covers CopperPine Studio, MIDI Mage and this website. If a future app works differently, it will be listed here before it ships.</p></div>
+
+  <h2>What stays on your device</h2>
+  <p>Everything you make stays with you: boards, builds and models in CopperPine Studio, and songs and settings in MIDI Mage. We never see them unless you choose to send them to us.</p>
+
+  <h2>Checking for updates</h2>
+  <p>The apps can check for a newer version. To do that they ask GitHub, where our downloads live, for the latest release. No key or account is involved, and nothing about you or your files is sent. Like any website, GitHub sees the request come in, including your internet address. GitHub's own privacy statement covers what it does with that.</p>
+
+  <h2>Feedback you send</h2>
+  <p>Nothing is sent unless you write feedback and press send. When you do, it goes to a private GitHub repository that only CopperPine can read, and it includes:</p>
+  <ul>
+    <li>the note you wrote and how big you said the problem is</li>
+    <li>the app's version and the kind of system it runs on, such as Windows, Linux or Android</li>
+    <li>debug details, only if you leave that box ticked: computer details like the system, processor count, memory and screen size, the names of your audio and MIDI devices in MIDI Mage, the names and counts of what you had open, and any recent error messages</li>
+  </ul>
+  <p>Screenshots you add stay on your computer for now. They are not uploaded. To have feedback removed, ask us on Discord.</p>
+
+  <h2>This website</h2>
+  <ul>
+    <li>It's hosted on GitHub Pages, so GitHub handles every visit.</li>
+    <li>Its fonts load from Google Fonts, so Google sees that your browser asked for them.</li>
+    <li>The download buttons and the "Latest from the shop" list ask GitHub for our newest releases.</li>
+  </ul>
+  <p>We use no cookies and no analytics, and we don't keep a log of who visits.</p>
+
+  <h2>Discord</h2>
+  <p>Our community lives on Discord. What you post there is covered by Discord's own privacy policy.</p>
+
+  <h2>Children</h2>
+  <p>Our apps don't ask for names, ages or contact details, and we don't knowingly collect information from children. Feedback is always optional.</p>
+
+  <h2>Questions</h2>
+  <p>Ask us anytime on the <a href="https://discord.gg/MvPVQCXft">CopperPine Discord</a>. If this page changes, the date at the top changes with it.</p>
+</div></main>
+<footer><div class="wrap">© 2026 CopperPine Collective</div></footer>
+</body>
+</html>
