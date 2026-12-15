@@ -47,7 +47,12 @@ nav ul a:hover{color:var(--copper-lt)}
 .btn.ghost:hover{background:rgba(208,138,74,.12)}
 
 /* trace divider */
-.trace{display:block;width:100%;height:28px}
+.trace-bar{display:flex;align-items:flex-start;height:44px;margin:-22px 0 0;position:relative;z-index:2}
+.trace-bar span{flex:1;height:7px;margin-top:26.5px;border-radius:4px;background:linear-gradient(180deg,#E3A46A,#D08A4A 55%,#A9652C)}
+.trace-bar span:first-child{border-radius:0 4px 4px 0}.trace-bar span:last-child{border-radius:4px 0 0 4px}
+.trace-bar span,.trace-bar svg{filter:drop-shadow(0 0 10px rgba(208,138,74,.55)) drop-shadow(0 2px 3px rgba(0,0,0,.5))}
+.trace-bar svg{flex:none;display:block}
+.trace-bar + section{padding-top:44px}
 
 section{padding:56px 0}
 h2{font-size:clamp(26px,4vw,34px);line-height:1.15;margin:0 0 8px}
@@ -166,7 +171,7 @@ nav{box-shadow:0 6px 24px rgba(0,0,0,.35)}
   background:
    radial-gradient(520px 320px at 22% 38%,rgba(208,138,74,.22),transparent 70%),
    radial-gradient(ellipse at 80% 0%,rgba(16,110,44,.9) 0%,rgba(5,73,26,.55) 55%,rgba(3,53,18,.92) 100%)}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:90px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:48px;background:linear-gradient(transparent,var(--bg));pointer-events:none}
 .hero .wrap{position:relative;z-index:1}
 .hero svg.lockup{filter:drop-shadow(0 6px 18px rgba(0,0,0,.45)) drop-shadow(0 0 22px rgba(208,138,74,.25))}
 .hero p.tag{text-shadow:0 2px 10px rgba(0,0,0,.4)}
@@ -199,7 +204,7 @@ h2 small::after{content:"";display:block;width:56px;height:2px;margin-top:10px;b
 @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.card:hover,.btn:hover,.os-main:hover{transform:none}html{scroll-behavior:auto}}
 
 /* big hero logo */
-.hero{min-height:min(86vh,760px);display:flex;align-items:center;text-align:center;padding:64px 0 90px}
+.hero{min-height:min(80vh,720px);display:flex;align-items:center;text-align:center;padding:64px 0 64px}
 .hero .wrap{width:100%}
 .hero svg.lockup{max-width:980px;width:100%;margin:0 auto;
   filter:drop-shadow(0 10px 26px rgba(0,0,0,.55)) drop-shadow(0 0 36px rgba(208,138,74,.38))}
@@ -262,10 +267,15 @@ addEventListener('DOMContentLoaded',()=>{
   </div>
 </header>
 
-<svg class="trace" viewBox="0 0 1200 28" preserveAspectRatio="none" aria-hidden="true">
-  <path d="M0 14 H520 L534 4 H666 L680 14 H1200" fill="none" stroke="#D08A4A" stroke-width="3"/>
-  <circle cx="600" cy="4" r="4" fill="#D08A4A"/>
-</svg>
+<div class="trace-bar" aria-hidden="true">
+  <span></span>
+  <svg viewBox="0 0 220 44" width="220" height="44">
+    <path d="M0 30 H40 L58 12 H162 L180 30 H220" fill="none" stroke="#D08A4A" stroke-width="7" stroke-linejoin="round"/>
+    <circle cx="110" cy="12" r="9" fill="#D08A4A"/><circle cx="110" cy="12" r="3.5" fill="#05491A"/>
+    <circle cx="78" cy="12" r="5" fill="#E3A46A"/><circle cx="142" cy="12" r="5" fill="#E3A46A"/>
+  </svg>
+  <span></span>
+</div>
 
 <section id="join" style="scroll-margin-top:60px">
   <div class="wrap">
