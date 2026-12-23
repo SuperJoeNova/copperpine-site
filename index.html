@@ -113,6 +113,26 @@ a.card-link:hover,a.card-link:focus-visible{border-color:var(--copper,#D08A4A)}
 @media (hover:none){.card .shots{display:none}}
 
 .card h3{margin:0 0 6px;font-size:19px}
+.rel-list{display:grid;gap:22px;margin-top:22px}
+.card.rel{padding:28px;border-color:rgba(208,138,74,.45);background:linear-gradient(180deg,rgba(208,138,74,.07),transparent 40%),var(--card)}
+.rel-head{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.rel-logo{width:64px;height:64px;border-radius:14px;flex:none}
+.rel-head h3{font-size:clamp(24px,3.2vw,32px);margin:2px 0 4px}
+.rel-badge{margin-bottom:4px}
+.rel-body{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start}
+@media (max-width:860px){.rel-body{grid-template-columns:1fr}.rel-shot{order:-1}}
+.card.rel p.rel-intro{color:var(--silk,#F3EDE2);font-size:17.5px;line-height:1.55;margin:0 0 16px;flex:none}
+.rel-feats{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:11px}
+.rel-feats li{position:relative;padding-left:22px;color:var(--muted);font-size:15.5px;line-height:1.5}
+.rel-feats li::before{content:"";position:absolute;left:2px;top:.5em;width:9px;height:9px;border-radius:50%;border:2px solid var(--copper);background:var(--pine-deep)}
+.rel-feats b{color:var(--silk,#F3EDE2)}
+.card.rel p.rel-next{font-size:14.5px;margin:0 0 6px;flex:none;padding:10px 12px;border-left:3px solid var(--copper);background:rgba(0,0,0,.14);border-radius:0 6px 6px 0}
+.rel-next b{color:var(--copper-lt)}
+.rel-shot{position:relative;display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#04260F;cursor:zoom-in;position:sticky;top:90px}
+.rel-shot img{display:block;width:100%;height:auto}
+.rel-shot span{position:absolute;right:10px;bottom:10px;font:600 11px/1 var(--mono);letter-spacing:.06em;color:#F3E3CF;background:rgba(4,38,15,.85);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+@media (max-width:860px){.rel-shot{position:relative;top:auto}}
+
 .card p{margin:0 0 12px;color:var(--muted);font-size:15.5px;flex:1}
 .card .dl{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:12px}
 .card .dl-h{width:100%;font:600 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted,#B9C9BC);margin-bottom:2px}
@@ -328,7 +348,7 @@ addEventListener('DOMContentLoaded',()=>{
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#D08A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/></svg></div>
         <h3>Pitch in on a project</h3>
-        <p>Test a build, report a bug, help with a board or some code. MIDI Mage is open source, and every project welcomes another set of eyes.</p>
+        <p>Test a build, report a bug, help with a board or some code. MIDI Mage and CopperPine Hub are open source, and every project welcomes another set of eyes.</p>
       </div>
       <a class="card card-link" href="#why-coop">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#D08A4A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3"/><circle cx="16" cy="8" r="3"/><path d="M2 20c0-3.3 2.7-6 6-6 1.5 0 2.9.6 4 1.5A6 6 0 0 1 16 14c3.3 0 6 2.7 6 6"/></svg></div>
@@ -351,15 +371,71 @@ addEventListener('DOMContentLoaded',()=>{
     <h2><small><b>J2</b>What we build</small>Projects</h2>
     <p class="lead">Every CopperPine project starts with a tool that should exist and doesn't. Here's what's on the bench right now, and each one is open to ideas and helping hands.</p>
 
+    <div class="rel-list">
+      <article class="card rel" id="studio">
+        <div class="rel-head">
+          <img class="rel-logo" src="assets/studio-logo.png" alt="CopperPine Studio logo" width="64" height="64">
+          <div><span class="badge rel-badge">Out now · 1.1</span><h3>CopperPine Studio</h3><span class="meta">Android · Windows · Linux</span></div>
+        </div>
+        <div class="rel-body">
+          <div class="rel-text">
+            <p class="rel-intro">Put your whole build together before you order a single part. Drop in your KiCad boards and the 3D-printed case, and see it all in one place: every part, every screw hole, every "wait, that won't fit" caught on screen instead of on the bench.</p>
+            <ul class="rel-feats">
+              <li><b>Builds, not just boards.</b> Stack several boards and printed parts into one assembly, snap them together, and save the whole thing as one file.</li>
+              <li><b>Real parts, in 3D.</b> On Windows and Linux it reads the 3D models from your own KiCad install. Parts without a model get a stand-in sized from the footprint, and you can set the exact size.</li>
+              <li><b>Cases that fit.</b> Import an STL, STEP or OpenSCAD case and Place around board works out where the board sits inside it. Fit checks flag parts that bump into each other.</li>
+              <li><b>See how it goes together.</b> Exploded views pull the build apart in order, with size labels, and Measure gives you real distances.</li>
+              <li><b>Schematic side by side.</b> Pick a part in 3D and jump to it in the schematic. The parts and wiring list exports to CSV.</li>
+              <li><b>Yours, offline.</b> Everything stays in the app on your device. The only things that go online are update checks and feedback you choose to send.</li>
+            </ul>
+            <p class="rel-next"><b>Coming next:</b> run your board's code right in the app and watch the line it's on, plus smoother loading for big builds.</p>
+            <div class="dl" id="studio-dl"><span class="dl-h">Download</span><a data-ext=".exe" href="https://github.com/SuperJoeNova/copperpine-studio-releases/releases/latest">Windows</a><a data-ext=".AppImage" href="https://github.com/SuperJoeNova/copperpine-studio-releases/releases/latest">Linux AppImage</a><a data-ext=".tar.gz" href="https://github.com/SuperJoeNova/copperpine-studio-releases/releases/latest">Linux .tar.gz</a></div>
+          </div>
+          <a class="rel-shot" href="#view-studio" aria-label="Enlarge CopperPine Studio screenshots"><img src="assets/shots/studio-2.jpg" alt="An exploded 3D view of a handheld build with boards, parts and case" loading="lazy"><span>Screenshots ›</span></a>
+        </div>
+      </article>
+
+      <article class="card rel" id="hub">
+        <div class="rel-head">
+          <img class="rel-logo" src="assets/hub-logo.png" alt="CopperPine Hub logo" width="64" height="64">
+          <div><span class="badge rel-badge">Out now · 1.0</span><h3>CopperPine Hub</h3><span class="meta">Linux · free and open source</span></div>
+        </div>
+        <div class="rel-body">
+          <div class="rel-text">
+            <p class="rel-intro">One app for your stream dock, your keyboard's lights and all your macros, made for Linux. No more juggling the maker's software or running it through Steam: plug in, lay out your keys, and get back to work.</p>
+            <ul class="rel-feats">
+              <li><b>Keys, folders and pages.</b> Drag actions onto keys, tuck them into folders with little previews of what's inside, and keep separate pages and profiles for work, streams and games.</li>
+              <li><b>37 built-in actions.</b> Open apps, control media and each app's volume, mute the mic, take screenshots, switch workspaces, show CPU and temperature on a key, and more. Stream Dock and Stream Deck plugins work too.</li>
+              <li><b>Record a macro once.</b> Press Record and do the task, in any app. Keep the pauses, turn typing into text, or keep exact timing for games.</li>
+              <li><b>Macros anywhere.</b> Run them from a dock key, a knob, the tray icon or any key on a SteelSeries keyboard, alone or with Ctrl, Shift, Alt or Meta.</li>
+              <li><b>Keyboard lighting and screen.</b> Paint the lights key by key, pick effects, and set what the keyboard's little OLED screen shows.</li>
+              <li><b>Works on most Linux setups.</b> KDE, GNOME, Hyprland, sway, Cinnamon and Xfce, with a one-button set-up check that fixes device permissions.</li>
+            </ul>
+            <p class="rel-next"><b>Devices:</b> confirmed on the Stream Dock N4 Pro and the SteelSeries Apex Pro TKL Gen 3. Many more Stream Docks, Stream Decks, AJAZZ docks and SteelSeries gear are supported, and a two-minute test in the app helps confirm yours.</p>
+            <div class="dl" id="hub-dl"><span class="dl-h">Download</span><a data-end=".pkg.tar.zst" href="https://github.com/SuperJoeNova/copperpine-hub-releases/releases/latest">Arch</a><a data-end="_amd64.deb" href="https://github.com/SuperJoeNova/copperpine-hub-releases/releases/latest">Ubuntu · Mint · Debian</a><a data-end=".x86_64.rpm" href="https://github.com/SuperJoeNova/copperpine-hub-releases/releases/latest">Fedora · openSUSE</a></div>
+          </div>
+          <a class="rel-shot" href="#view-hub" aria-label="Enlarge CopperPine Hub screenshots"><img src="assets/shots/hub-1.jpg" alt="CopperPine Hub editor with a stream dock's keys, touch bar and knobs" loading="lazy"><span>Screenshots ›</span></a>
+        </div>
+      </article>
+    </div>
+
+    <h3 class="shop-h" style="margin-top:34px">In testing and in progress</h3>
     <div class="grid">
       <div class="card" tabindex="0">
-        <div class="ico logo"><img src="assets/studio-logo.png" alt="CopperPine Studio logo" width="44" height="44"></div>
-        <h3>CopperPine Studio</h3>
-        <p>Drop in your KiCad boards and 3D-printed parts and put the whole build together before you order a thing. Spin it around, check the fit, catch the "wait, that won't fit" moments early.</p>
-        <span class="meta">Android · Windows · Linux</span>
-        <div class="dl" id="studio-dl"><span class="dl-h">Download</span><a data-ext=".exe" href="https://github.com/SuperJoeNova/copperpine-studio-releases/releases/latest">Windows</a><a data-ext=".AppImage" href="https://github.com/SuperJoeNova/copperpine-studio-releases/releases/latest">Linux AppImage</a><a data-ext=".tar.gz" href="https://github.com/SuperJoeNova/copperpine-studio-releases/releases/latest">Linux .tar.gz</a></div>
-        <a class="more" href="#view-studio">Screenshots ›</a>
-        <a href="#view-studio" class="shots two" aria-label="Enlarge CopperPine Studio screenshots"><img src="assets/shots/studio-1.jpg" alt="" loading="lazy"><img src="assets/shots/studio-2.jpg" alt="" loading="lazy"></a>
+        <div class="ico logo"><img src="assets/midi-mage-logo.png" alt="MIDI Mage logo" width="44" height="44"></div>
+        <h3>MIDI Mage <span class="pre">Pre-release</span></h3>
+        <p>Plug in a MIDI keyboard and build your own synths from scratch, then record full songs on 8 tracks with drums, song sections, a mixer and effects. It saves as you go and brings your song back after a crash. Free and open source.</p>
+        <span class="meta">Linux · Windows · open source</span>
+        <div class="dl" id="mm-dl"><span class="dl-h">Pre-release for testers</span><a data-ext=".zip" href="https://github.com/SuperJoeNova/midi-mage-releases/releases/latest">Windows</a><a data-ext=".tar.gz" href="https://github.com/SuperJoeNova/midi-mage-releases/releases/latest">Linux</a></div>
+        <a class="more" href="#view-midi-mage">Screenshots ›</a>
+        <a href="#view-midi-mage" class="shots two" aria-label="Enlarge MIDI Mage screenshots"><img src="assets/shots/midi-mage-1.jpg" alt="" loading="lazy"><img src="assets/shots/midi-mage-2.jpg" alt="" loading="lazy"></a>
+      </div>
+      <div class="card" id="lodge">
+        <div class="ico logo"><img src="assets/lodge-icon.svg" alt="CopperPine Lodge logo" width="44" height="44"></div>
+        <h3>CopperPine Lodge <span class="pre">New</span></h3>
+        <p>A small hangout app built around voice, like the old TeamSpeak with today's polish. Rooms for up to 6 people, chat, camera and screen share, and a simple OBS add-on. Dress up your profile old MySpace style, with songs, videos and your own colors. No accounts: friends connect straight to each other.</p>
+        <span class="meta">Any browser · Linux app · early version</span>
+        <div class="dl"><span class="dl-h">Try it</span><a href="https://superjoenova.github.io/copperpine-lodge/">Open in your browser</a><a href="https://github.com/SuperJoeNova/copperpine-lodge#install-on-linux-updates-itself">Install on Linux</a></div>
       </div>
       <div class="card" tabindex="0">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="#D08A4A" stroke-width="2" stroke-linecap="round"><rect x="5" y="2" width="14" height="20" rx="6"/><rect x="8" y="6" width="8" height="6" rx="1.5"/><circle cx="9" cy="16" r="1"/><circle cx="12" cy="17.5" r="1"/><circle cx="15" cy="16" r="1"/></svg></div>
@@ -369,24 +445,6 @@ addEventListener('DOMContentLoaded',()=>{
         <a class="more" href="#view-tumtum">Screenshots ›</a>
         <a href="#view-tumtum" class="shots pixel" aria-label="Enlarge TUMTUM screenshots"><img src="assets/shots/tumtum-1.png" alt="" loading="lazy"><img src="assets/shots/tumtum-2.png" alt="" loading="lazy"><img src="assets/shots/tumtum-3.png" alt="" loading="lazy"></a>
       </div>
-      <div class="card" tabindex="0">
-        <div class="ico logo"><img src="assets/hub-logo.png" alt="CopperPine Hub logo" width="44" height="44"></div>
-        <h3>CopperPine Hub</h3>
-        <p>One app for your stream dock and your keyboard. Lay out the buttons, tuck them into folders, light up the keys, and record a macro once so you never have to do that thing again. Free and open source.</p>
-        <span class="meta">Linux · open source</span>
-        <div class="dl" id="hub-dl"><span class="dl-h">Download</span><a data-end=".pkg.tar.zst" href="https://github.com/SuperJoeNova/copperpine-hub-releases/releases/latest">Arch</a><a data-end="_amd64.deb" href="https://github.com/SuperJoeNova/copperpine-hub-releases/releases/latest">Ubuntu · Mint · Debian</a><a data-end=".x86_64.rpm" href="https://github.com/SuperJoeNova/copperpine-hub-releases/releases/latest">Fedora · openSUSE</a></div>
-        <a class="more" href="#view-hub">Screenshots ›</a>
-        <a href="#view-hub" class="shots two" aria-label="Enlarge CopperPine Hub screenshots"><img src="assets/shots/hub-1.jpg" alt="" loading="lazy"><img src="assets/shots/hub-2.jpg" alt="" loading="lazy"></a>
-      </div>
-      <div class="card" tabindex="0">
-        <div class="ico logo"><img src="assets/midi-mage-logo.png" alt="MIDI Mage logo" width="44" height="44"></div>
-        <h3>MIDI Mage <span class="pre">Pre-release</span></h3>
-        <p>Plug in a MIDI keyboard and build your own synths from scratch, then record full songs on 8 tracks with drums, a mixer and effects. Free and open source.</p>
-        <span class="meta">Linux · Windows · open source</span>
-        <div class="dl" id="mm-dl"><span class="dl-h">Pre-release for testers</span><a data-ext=".zip" href="https://github.com/SuperJoeNova/midi-mage-releases/releases/latest">Windows</a><a data-ext=".tar.gz" href="https://github.com/SuperJoeNova/midi-mage-releases/releases/latest">Linux</a></div>
-        <a class="more" href="#view-midi-mage">Screenshots ›</a>
-        <a href="#view-midi-mage" class="shots two" aria-label="Enlarge MIDI Mage screenshots"><img src="assets/shots/midi-mage-1.jpg" alt="" loading="lazy"><img src="assets/shots/midi-mage-2.jpg" alt="" loading="lazy"></a>
-      </div>
     </div>
   </div>
 </section>
@@ -394,7 +452,7 @@ addEventListener('DOMContentLoaded',()=>{
 <section id="os">
   <div class="wrap">
     <h2><small><b>J3</b>The operating system</small>CopperPine OS</h2>
-    <span class="badge">Almost at 1.0 · final testing</span>
+    <span class="badge">Almost at 1.0</span>
     <p class="lead">A Linux system that CopperPine built from scratch, one piece at a time, for gaming, streaming and making things. It wears the classic CopperPine look, in copper and forest green.</p>
 
     <a class="os-main" href="#view-os" aria-label="Enlarge CopperPine OS screenshots"><img src="assets/os/desktop-start.jpg" alt="CopperPine OS desktop with the START menu open next to a projects folder" width="1600" height="900"></a>
@@ -422,10 +480,12 @@ addEventListener('DOMContentLoaded',()=>{
     <p class="lead">Longer-term builds we're chipping away at, plus the smaller things that come out of the shop.</p>
     <div class="shop">
       <span><b>Homebrew console</b> · an original Atari-style system, real 65C02 chip, racing the beam</span>
+      <span><b>Wooden breadboards</b> · circuits soldered and tacked onto real wood boards, the way the first breadboards were. First up: a two-light flasher with an on/off switch</span>
+      <span><b>Salvage hot plate</b> · a warming plate for soldering and desoldering boards, built from parts pulled out of old vape batteries</span>
     </div>
     <h3 class="shop-h">Small builds and side projects</h3>
     <div class="shop">
-      <span><b>Hellbreach</b> · a Doom II mod that plays like Project Zomboid: scavenge, stay fed and calm, dodge the possessed</span>
+      <span><b>Hellbreach</b> · a Doom II mod that plays like Project Zomboid: scavenge, stay fed and calm, dodge the possessed. The survival core is playable, and base building comes next</span>
       <span><b>Zomboid-style Minecraft mod</b> · scavenging first, the right tool for every job, mining only for the toughest survivors</span>
       <span><b>BOM Order Optimizer</b> · drop in a board's parts list and get the cheapest orders from the fewest stores</span>
     </div>
