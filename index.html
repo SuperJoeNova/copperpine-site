@@ -370,6 +370,15 @@ addEventListener('DOMContentLoaded',()=>{
         <a href="#view-tumtum" class="shots pixel" aria-label="Enlarge TUMTUM screenshots"><img src="assets/shots/tumtum-1.png" alt="" loading="lazy"><img src="assets/shots/tumtum-2.png" alt="" loading="lazy"><img src="assets/shots/tumtum-3.png" alt="" loading="lazy"></a>
       </div>
       <div class="card" tabindex="0">
+        <div class="ico logo"><img src="assets/hub-logo.png" alt="CopperPine Hub logo" width="44" height="44"></div>
+        <h3>CopperPine Hub</h3>
+        <p>One app for your stream dock and your keyboard. Lay out the buttons, tuck them into folders, light up the keys, and record a macro once so you never have to do that thing again. Free and open source.</p>
+        <span class="meta">Linux · open source</span>
+        <div class="dl" id="hub-dl"><span class="dl-h">Download</span><a data-end=".pkg.tar.zst" href="https://github.com/SuperJoeNova/copperpine-hub-releases/releases/latest">Arch</a><a data-end="_amd64.deb" href="https://github.com/SuperJoeNova/copperpine-hub-releases/releases/latest">Ubuntu · Mint · Debian</a><a data-end=".x86_64.rpm" href="https://github.com/SuperJoeNova/copperpine-hub-releases/releases/latest">Fedora · openSUSE</a></div>
+        <a class="more" href="#view-hub">Screenshots ›</a>
+        <a href="#view-hub" class="shots two" aria-label="Enlarge CopperPine Hub screenshots"><img src="assets/shots/hub-1.jpg" alt="" loading="lazy"><img src="assets/shots/hub-2.jpg" alt="" loading="lazy"></a>
+      </div>
+      <div class="card" tabindex="0">
         <div class="ico logo"><img src="assets/midi-mage-logo.png" alt="MIDI Mage logo" width="44" height="44"></div>
         <h3>MIDI Mage <span class="pre">Pre-release</span></h3>
         <p>Plug in a MIDI keyboard and build your own synths from scratch, then record full songs on 8 tracks with drums, a mixer and effects. Free and open source.</p>
@@ -412,7 +421,6 @@ addEventListener('DOMContentLoaded',()=>{
     </div>
     <p class="lead">Longer-term builds we're chipping away at, plus the smaller things that come out of the shop.</p>
     <div class="shop">
-      <span><b>CopperPine Hub</b> · one app for stream docks and keyboards: buttons, lights, screens, macros</span>
       <span><b>Homebrew console</b> · an original Atari-style system, real 65C02 chip, racing the beam</span>
     </div>
     <h3 class="shop-h">Small builds and side projects</h3>
@@ -509,6 +517,11 @@ addEventListener('DOMContentLoaded',()=>{
   <figure><img src="assets/shots/midi-mage-1.jpg" alt="MIDI Mage piano roll with eight tracks and the keyboard knobs" loading="lazy"><figcaption>Eight tracks, a piano roll, and your keyboard's knobs mapped to the sound.</figcaption></figure>
   <figure><img src="assets/shots/midi-mage-2.jpg" alt="MIDI Mage synth builder with the patch cable wiring window open" loading="lazy"><figcaption>Build a synth block by block, then wire it up with patch cables.</figcaption></figure>
 </div></div>
+<div class="lightbox" id="view-hub" role="dialog" aria-label="CopperPine Hub screenshots"><a class="lb-close" href="#close">Close ✕</a><div class="lb-in"><h3>CopperPine Hub</h3>
+  <figure><img src="assets/shots/hub-1.jpg" alt="CopperPine Hub editor with a stream dock's keys, touch bar and knobs, and a folder key selected" loading="lazy"><figcaption>Your dock on screen: drag actions onto keys, and drop keys into folders.</figcaption></figure>
+  <figure><img src="assets/shots/hub-2.jpg" alt="A keyboard drawn key by key with a copper-to-green gradient and a macro on F9" loading="lazy"><figcaption>Paint the keyboard's lights, and put a macro on any key.</figcaption></figure>
+  <p style="margin:0">Confirmed so far on the Stream Dock N4 Pro and the SteelSeries Apex Pro TKL Gen 3. Other Stream Docks, Stream Decks, AJAZZ docks and SteelSeries keyboards are supported and waiting for someone to confirm them. Got one? The app has a two-minute test.</p>
+</div></div>
 <div class="lightbox" id="view-os" role="dialog" aria-label="CopperPine OS screenshots"><a class="lb-close" href="#close">Close ✕</a><div class="lb-in"><h3>CopperPine OS</h3>
   <figure><img src="assets/os/desktop-start.jpg" alt="CopperPine OS desktop with the START menu open next to a projects folder" loading="lazy"><figcaption>The START menu and the top bar.</figcaption></figure>
   <figure><img src="assets/os/welcome.jpg" alt="Welcome window offering one-click installs of Steam, OBS Studio and other apps" loading="lazy"><figcaption>Welcome: the usual apps in one click, straight from Flathub.</figcaption></figure>
@@ -520,6 +533,10 @@ addEventListener('DOMContentLoaded',()=>{
 (function(){var box=document.getElementById("studio-dl");if(!box||!window.fetch)return;
 fetch("https://api.github.com/repos/SuperJoeNova/copperpine-studio-releases/releases/latest").then(function(r){return r.ok?r.json():null}).then(function(rel){if(!rel||!rel.assets)return;var ver=null;
 box.querySelectorAll("a[data-ext]").forEach(function(a){var ext=a.getAttribute("data-ext");rel.assets.forEach(function(f){if(f.name.slice(-ext.length)===ext){a.href=f.browser_download_url;var m=f.name.match(/(\d+\.\d+\.\d+)/);if(m)ver=m[1];}});});
+if(ver)box.querySelector(".dl-h").textContent="Download "+ver;}).catch(function(){});})();
+(function(){var box=document.getElementById("hub-dl");if(!box||!window.fetch)return;
+fetch("https://api.github.com/repos/SuperJoeNova/copperpine-hub-releases/releases/latest").then(function(r){return r.ok?r.json():null}).then(function(rel){if(!rel||!rel.assets)return;var ver=(rel.tag_name||"").replace(/^v/,"");
+box.querySelectorAll("a[data-end]").forEach(function(a){var end=a.getAttribute("data-end");rel.assets.forEach(function(f){if(f.name.slice(-end.length)===end)a.href=f.browser_download_url;});});
 if(ver)box.querySelector(".dl-h").textContent="Download "+ver;}).catch(function(){});})();
 (function(){var box=document.getElementById("mm-dl");if(!box||!window.fetch)return;
 fetch("https://api.github.com/repos/SuperJoeNova/midi-mage-releases/releases?per_page=5").then(function(r){return r.ok?r.json():null}).then(function(list){if(!list||!list.length)return;var rel=list[0];box.querySelectorAll("a[data-ext]").forEach(function(a){var ext=a.getAttribute("data-ext").toLowerCase();(rel.assets||[]).forEach(function(f){if(f.name.toLowerCase().slice(-ext.length)===ext){a.href=f.browser_download_url;var m=f.name.match(/(\d+\.\d+\.\d+)/);if(m)box.querySelector(".dl-h").textContent="Pre-release "+m[1]+" for testers";}});});}).catch(function(){});})();
@@ -538,7 +555,7 @@ addEventListener("resize",fit);addEventListener("load",fit);fit();})();
 <script>
 /* latest from the shop: newest releases from the public download pages */
 (function(){var box=document.getElementById("news");if(!box||!window.fetch)return;
-var repos=["copperpine-studio-releases","midi-mage-releases"];
+var repos=["copperpine-studio-releases","midi-mage-releases","copperpine-hub-releases"];
 Promise.all(repos.map(function(r){return fetch("https://api.github.com/repos/SuperJoeNova/"+r+"/releases?per_page=4").then(function(x){return x.ok?x.json():[]}).catch(function(){return []})})).then(function(lists){
 var all=[];lists.forEach(function(l){(l||[]).forEach(function(rel){var name=rel.name||rel.tag_name||"";if(rel.draft||!/\d+\.\d+\.\d+/.test(name))return;all.push(rel)})});
 if(!all.length)return;all.sort(function(a,b){return new Date(b.published_at)-new Date(a.published_at)});
