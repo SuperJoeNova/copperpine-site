@@ -361,7 +361,7 @@ addEventListener('DOMContentLoaded',()=>{
       <article class="card rel" id="studio">
         <div class="rel-head">
           <img class="rel-logo" src="assets/studio-logo.png" alt="CopperPine Studio logo" width="64" height="64">
-          <div><span class="badge rel-badge">Out now · 1.2</span><h3>CopperPine Studio</h3><span class="meta">Android · Windows · Linux</span></div>
+          <div><span class="badge rel-badge">Out now · 1.3</span><h3>CopperPine Studio</h3><span class="meta">Android · Windows · Linux</span></div>
         </div>
         <div class="rel-body">
           <div class="rel-text">
@@ -373,7 +373,9 @@ addEventListener('DOMContentLoaded',()=>{
               <li><b>See how it goes together.</b> Exploded views pull the build apart in order, with size labels, and Measure gives you real distances.</li>
               <li><b>Run your board's code.</b> Choose the program file for Arduino, Pico, ESP32, nRF52, STM32 and more, press Run, and watch the LEDs, screens and buzzers work on the 3D board. Code view shows the running line, with stop points and stepping.</li>
               <li><b>Raspberry Pi in the build.</b> Put a Pi in your build, wire it up, and run your Python script unchanged against the parts on your boards.</li>
-              <li><b>Wiring check.</b> Finds wrong voltages, swapped SDA and SCL, two parts on one I2C address, missing pull-ups and supplies that would fight, and says what it couldn't check.</li>
+              <li><b>Wiring check.</b> Follows power and ground to every chip and finds wrong voltages, swapped SDA and SCL, two parts on one I2C address, missing pull-ups and supplies that would fight, and says what it couldn't check.</li>
+              <li><b>Check before you order.</b> One button checks each board's copper against your design rules, using KiCad's own full check when KiCad 8 or newer is installed, and marks every problem on the 3D board. It also checks that plug-in cards really fit their sockets, with a cut-through picture.</li>
+              <li><b>First power-on guide.</b> A list of what to measure on a freshly soldered board and what the meter should read. Type in your reading and it says whether it's good or which joint to look at.</li>
               <li><b>Schematic side by side.</b> Pick a part in 3D and jump to it in the schematic. The parts and wiring list exports to CSV.</li>
               <li><b>Yours, offline.</b> Everything stays in the app on your device. The only things that go online are update checks, standard models you ask for and feedback you choose to send.</li>
             </ul>
@@ -413,7 +415,7 @@ addEventListener('DOMContentLoaded',()=>{
       <div class="card" tabindex="0">
         <div class="ico logo"><img src="assets/midi-mage-logo.png" alt="MIDI Mage logo" width="44" height="44"></div>
         <h3>MIDI Mage <span class="pre">Pre-release</span></h3>
-        <p>Plug in a MIDI keyboard and build your own synths from scratch, then record full songs on 8 tracks with drums, song sections, a mixer and effects. It saves as you go and brings your song back after a crash. Free and open source.</p>
+        <p>Plug in a MIDI keyboard, pick a style and a key, and start a song with matching sounds, drums, bass and chords. Record on 8 tracks, give the verse and chorus their own beats, let any knob move by itself over the song, and shape sounds as one simple chain. Version 0.18 brings a whole new layout in the CopperPine look. Free and open source.</p>
         <span class="meta">Linux · Windows · open source</span>
         <div class="dl" id="mm-dl"><span class="dl-h">Pre-release for testers</span><a data-ext=".zip" href="https://github.com/SuperJoeNova/midi-mage-releases/releases/latest">Windows</a><a data-ext=".tar.gz" href="https://github.com/SuperJoeNova/midi-mage-releases/releases/latest">Linux</a></div>
         <a class="more" href="#view-midi-mage">Screenshots ›</a>
