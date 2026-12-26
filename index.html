@@ -177,6 +177,10 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 .lightbox .lb-in{max-width:1200px;margin:0 auto;display:grid;gap:22px}
 .lightbox h3{margin:0;font-size:20px}
 .lightbox figure{margin:0}
+.bp-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;cursor:zoom-in}
+.bp-row img{width:100%;border-radius:8px;border:1px solid var(--line);display:block;transition:transform .2s,border-color .2s}
+.bp-row:hover img{border-color:var(--copper)}.bp-row img:hover{transform:translateY(-3px)}
+@media (max-width:760px){.bp-row{grid-template-columns:repeat(2,1fr)}}
 .lightbox img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#04260F}
 .lightbox.pixel img{image-rendering:pixelated;max-width:640px;margin:0 auto}
 .lightbox figcaption{font-size:14px;color:var(--muted);margin-top:8px}
@@ -511,8 +515,12 @@ addEventListener('DOMContentLoaded',()=>{
         <h3>Modular AV passthrough switcher</h3>
         <p>One box for every old console and new one. Slide in input cards for composite, component, RF or HDMI, and the signal passes straight through untouched to your CRT or your HD monitor. Front-panel knobs pick the slot and port, no menus. Up to 8 cards, so it grows with your collection.</p>
         <p style="color:var(--muted);font-size:15px">It's still early in development, and more details are coming. <a href="#contact">Holler</a> if you want a heads-up.</p>
+        <div class="btns"><a class="btn ghost" href="#view-av-switcher">See the blueprints</a></div>
       </div>
     </div>
+    <a href="#view-av-switcher" class="bp-row" aria-label="Open the AV switcher blueprints">
+      <img src="assets/av/bp-1.jpg" alt="" loading="lazy"><img src="assets/av/bp-3.jpg" alt="" loading="lazy"><img src="assets/av/bp-5.jpg" alt="" loading="lazy"><img src="assets/av/bp-6.jpg" alt="" loading="lazy">
+    </a>
 
   </div>
 </section>
@@ -566,6 +574,14 @@ addEventListener('DOMContentLoaded',()=>{
   <figure><img src="assets/shots/tumtum-1.png" alt="Pixel-art egg in a grassy clearing with a campfire and pond" loading="lazy"></figure>
   <figure><img src="assets/shots/tumtum-2.png" alt="Pixel-art sunset scene with a timing bar" loading="lazy"></figure>
   <figure><img src="assets/shots/tumtum-3.png" alt="A grid of pixel-art TUMTUM creatures" loading="lazy"></figure>
+</div></div>
+<div class="lightbox" id="view-av-switcher" role="dialog" aria-label="AV switcher blueprints"><a class="lb-close" href="#close">Close ✕</a><div class="lb-in"><h3>AV switcher blueprints</h3>
+  <figure><img src="assets/av/bp-1.jpg" alt="Blueprint of side A with 8 card slots, the ATX supply and the main board" loading="lazy"><figcaption>Side A: 8 card slots in two columns, with the power supply and main board below.</figcaption></figure>
+  <figure><img src="assets/av/bp-2.jpg" alt="Blueprint with the side panel off, showing the slot board and its 8 sockets" loading="lazy"><figcaption>Side panel off: the slot board and its 8 sockets.</figcaption></figure>
+  <figure><img src="assets/av/bp-3.jpg" alt="Blueprint of the front panel with slot and port knobs and the analog and digital slider" loading="lazy"><figcaption>Front panel: slot and port knobs for the CRT and the HD side, a slider between them, and LEDs.</figcaption></figure>
+  <figure><img src="assets/av/bp-4.jpg" alt="Blueprint of the back panel with HDMI, composite, component and RF outputs" loading="lazy"><figcaption>Back panel: HDMI out, the CRT outputs and power.</figcaption></figure>
+  <figure><img src="assets/av/bp-5.jpg" alt="Blueprint of the first slot card with its edge connector and four ports" loading="lazy"><figcaption>The first card: composite, component, RF and HDMI on one card.</figcaption></figure>
+  <figure><img src="assets/av/bp-6.jpg" alt="Block diagram of how signals flow from the cards to the outputs" loading="lazy"><figcaption>How the signals travel, straight through with no conversion.</figcaption></figure>
 </div></div>
 <div class="lightbox" id="view-midi-mage" role="dialog" aria-label="MIDI Mage screenshots"><a class="lb-close" href="#close">Close ✕</a><div class="lb-in"><h3>MIDI Mage</h3>
   <figure><img src="assets/shots/mm18-1.jpg" alt="MIDI Mage song view with eight track cards and verse and chorus sections" loading="lazy"><figcaption>The whole song: track cards joined to their music, with verse and chorus sections and their own drum beats.</figcaption></figure>
