@@ -181,6 +181,15 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;
 .bp-row img{width:100%;border-radius:8px;border:1px solid var(--line);display:block;transition:transform .2s,border-color .2s}
 .bp-row:hover img{border-color:var(--copper)}.bp-row img:hover{transform:translateY(-3px)}
 @media (max-width:760px){.bp-row{grid-template-columns:repeat(2,1fr)}}
+.v3{margin-top:22px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.v3-head h3{margin:0 0 4px}.v3-head p{margin:0 0 14px;color:var(--muted);font-size:15px}
+.v3-stage{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 40%,#123d22,#04210d);border:1px solid var(--line);touch-action:none}
+.v3-stage canvas{display:block;width:100%;height:100%;cursor:grab}.v3-stage canvas:active{cursor:grabbing}
+.v3-load{position:absolute;inset:0;margin:auto;width:max-content;height:max-content;padding:12px 20px;border-radius:8px;border:1.5px solid var(--copper);background:rgba(4,38,15,.8);color:var(--copper-lt);font:600 15px/1 inherit;cursor:pointer}
+.v3-bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:12px}
+.v3-note{font:12px var(--mono);color:var(--muted)}.v3-bar .btn{font-size:14px;padding:9px 14px;background:none;cursor:pointer;font-family:inherit}
+.v3-bar .btn:disabled{opacity:.45;cursor:default}
+@media (max-width:760px){.v3-stage{aspect-ratio:4/3}}
 .lightbox img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#04260F}
 .lightbox.pixel img{image-rendering:pixelated;max-width:640px;margin:0 auto}
 .lightbox figcaption{font-size:14px;color:var(--muted);margin-top:8px}
@@ -521,6 +530,17 @@ addEventListener('DOMContentLoaded',()=>{
     <a href="#view-av-switcher" class="bp-row" aria-label="Open the AV switcher blueprints">
       <img src="assets/av/bp-1.jpg" alt="" loading="lazy"><img src="assets/av/bp-3.jpg" alt="" loading="lazy"><img src="assets/av/bp-5.jpg" alt="" loading="lazy"><img src="assets/av/bp-6.jpg" alt="" loading="lazy">
     </a>
+    <div class="v3" id="av3d" data-model="assets/av/3d/av-test-boards.glb">
+      <div class="v3-head"><h3>The test boards in 3D</h3><p>The test card plugged into the test board's slot, built from the real KiCad files.</p></div>
+      <div class="v3-stage"><button class="v3-load" type="button">Load the 3D model</button></div>
+      <div class="v3-bar"><span class="v3-note">About 1.5 MB, loads when you scroll here</span><span class="btns"><button class="btn ghost" type="button" data-v3="plug" disabled>Unplug the card</button><button class="btn ghost" type="button" data-v3="reset">Reset view</button></span></div>
+    </div>
+    <script type="importmap">{"imports":{"three":"./assets/av/3d/three.module.min.js"}}</script>
+    <script>
+    (function(){var b=document.getElementById('av3d'),done=false;function go(){if(done)return;done=true;var l=b.querySelector('.v3-load');if(l)l.remove();b.querySelector('.v3-note').textContent='Loading the 3D model...';var s=document.createElement('script');s.type='module';s.src='assets/av/3d/viewer.js';document.body.appendChild(s);}
+    b.querySelector('.v3-load').addEventListener('click',go);
+    if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go();}},{rootMargin:'200px'}).observe(b);}})();
+    </script>
 
   </div>
 </section>
