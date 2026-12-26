@@ -530,14 +530,14 @@ addEventListener('DOMContentLoaded',()=>{
     <a href="#view-av-switcher" class="bp-row" aria-label="Open the AV switcher blueprints">
       <img src="assets/av/bp-1.jpg" alt="" loading="lazy"><img src="assets/av/bp-3.jpg" alt="" loading="lazy"><img src="assets/av/bp-5.jpg" alt="" loading="lazy"><img src="assets/av/bp-6.jpg" alt="" loading="lazy">
     </a>
-    <div class="v3" id="av3d" data-model="assets/av/3d/av-test-boards.glb">
+    <div class="v3" id="av3d" data-model="assets/av/3d/av-test-boards.glb?v=3">
       <div class="v3-head"><h3>The test boards in 3D</h3><p>The test card plugged into the test board's slot, built from the real KiCad files.</p></div>
       <div class="v3-stage"><button class="v3-load" type="button">Load the 3D model</button></div>
       <div class="v3-bar"><span class="v3-note">About 1.5 MB, loads when you scroll here</span><span class="btns"><button class="btn ghost" type="button" data-v3="plug" disabled>Unplug the card</button><button class="btn ghost" type="button" data-v3="reset">Reset view</button></span></div>
     </div>
     <script type="importmap">{"imports":{"three":"./assets/av/3d/three.module.min.js"}}</script>
     <script>
-    (function(){var b=document.getElementById('av3d'),done=false;function go(){if(done)return;done=true;var l=b.querySelector('.v3-load');if(l)l.remove();b.querySelector('.v3-note').textContent='Loading the 3D model...';var s=document.createElement('script');s.type='module';s.src='assets/av/3d/viewer.js';document.body.appendChild(s);}
+    (function(){var b=document.getElementById('av3d'),done=false;function go(){if(done)return;done=true;var l=b.querySelector('.v3-load');if(l)l.remove();b.querySelector('.v3-note').textContent='Loading the 3D model...';var s=document.createElement('script');s.type='module';s.src='assets/av/3d/viewer.js?v=3';document.body.appendChild(s);}
     b.querySelector('.v3-load').addEventListener('click',go);
     if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){o.disconnect();go();}},{rootMargin:'200px'}).observe(b);}})();
     </script>
