@@ -15,15 +15,17 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 0.95;
 stage.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.7;
 scene.add(new THREE.HemisphereLight(0xfff4e6, 0x0b2a14, 0.6));
 const sun = new THREE.DirectionalLight(0xffffff, 1.6); sun.position.set(0.6, 1.2, 0.8); scene.add(sun);
 
 const camera = new THREE.PerspectiveCamera(35, 1, 0.01, 50);
-const home = new THREE.Vector3(0.62, 0.78, 1.05);
+const home = new THREE.Vector3(0.85, 1.05, 1.45);
 camera.position.copy(home);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.minDistance = 0.25; controls.maxDistance = 3;
