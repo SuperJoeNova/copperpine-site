@@ -86,7 +86,7 @@ h2 small b{color:var(--copper-lt);font-weight:500;margin-right:8px}
 
 /* cards */
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:20px}
-.grid.two-up{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.grid.two-up{grid-template-columns:repeat(auto-fit,minmax(min(400px,100%),1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;transition:background .15s,border-color .15s}
 .card:hover{background:var(--card-hi);border-color:var(--copper)}
 .card .ico{width:44px;height:44px;border-radius:8px;background:var(--pine-deep);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
