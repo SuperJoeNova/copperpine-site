@@ -86,6 +86,7 @@ h2 small b{color:var(--copper-lt);font-weight:500;margin-right:8px}
 
 /* cards */
 .grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:20px}
+.grid.two-up{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:22px;display:flex;flex-direction:column;transition:background .15s,border-color .15s}
 .card:hover{background:var(--card-hi);border-color:var(--copper)}
 .card .ico{width:44px;height:44px;border-radius:8px;background:var(--pine-deep);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;margin-bottom:12px}
@@ -426,7 +427,7 @@ addEventListener('DOMContentLoaded',()=>{
     </div>
 
     <h3 class="shop-h" style="margin-top:34px">In testing and in progress</h3>
-    <div class="grid">
+    <div class="grid two-up">
       <div class="card" tabindex="0">
         <div class="ico logo"><img src="assets/midi-mage-logo.png" alt="MIDI Mage logo" width="44" height="44"></div>
         <h3>MIDI Mage <span class="pre">Pre-release</span></h3>
