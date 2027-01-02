@@ -439,7 +439,7 @@ addEventListener('DOMContentLoaded',()=>{
       <div class="card" id="lodge">
         <div class="ico logo"><img src="assets/lodge-icon.svg" alt="CopperPine Lodge logo" width="44" height="44"></div>
         <h3>CopperPine Lodge <span class="pre">New</span></h3>
-        <p>A small hangout app built around voice, like the old TeamSpeak with today's polish. Rooms for up to 6 people, chat, camera and screen share, and a simple OBS add-on. Dress up your profile old MySpace style, with songs, videos and your own colors. No accounts: friends connect straight to each other.</p>
+        <p>A small hangout app built around voice, like the old TeamSpeak with today's polish. Voice rooms for up to 6 people, a chat that takes pictures, files, emoji reactions and @mentions, and camera and screen share at the same time, with sound and background blur. Whoever makes a space runs it, with a password, mute, kick and ban. Dress up your profile old MySpace style, with songs, videos and your own colors. No accounts: friends connect straight to each other, and Lodge reconnects by itself if the line drops.</p>
         <span class="meta">Any browser · Windows and Linux · early version</span>
         <div class="dl"><span class="dl-h">Try it</span><a href="https://superjoenova.github.io/copperpine-lodge/">Open in your browser</a><a href="https://superjoenova.github.io/copperpine-lodge/">Install from Chrome or Edge</a><a href="https://github.com/SuperJoeNova/copperpine-lodge#install-on-linux-updates-itself">Install on Linux</a></div>
       </div>
@@ -561,7 +561,7 @@ addEventListener('DOMContentLoaded',()=>{
 
 <footer>
   <div class="wrap">
-    <span>© 2026 CopperPine Collective</span>
+    <span>© <span id="yr">2027</span> CopperPine Collective</span><script>document.getElementById("yr").textContent=new Date().getFullYear()</script>
     <span>A worker-owned cooperative · New York · <span class="foot-links"><a href="https://www.youtube.com/@CopperPineCollective" rel="noopener">YouTube</a> · <a href="https://www.twitch.tv/superjoenova" rel="noopener">Twitch</a> · <a href="privacy.html">Privacy</a></span></span>
   </div>
 </footer>
